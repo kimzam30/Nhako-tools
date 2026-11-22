@@ -224,6 +224,15 @@ export const MS: Record<string, ToolText> = {
     about: 'Setiap halaman dipaparkan sebagai lakaran kecil. Seret untuk menyusun semula, atau guna butang pada setiap halaman; putar atau buang halaman; tambah lebih banyak PDF dan ia disambung di hujung. Halaman disalin, bukan dilukis semula, jadi kualitinya tidak terjejas.',
     limits: ['PDF yang dilindungi kata laluan perlu dibuka kuncinya dahulu.', 'Dokumen yang sangat panjang mengambil sedikit masa untuk melukis setiap lakaran kecil.'],
   },
+  'pdf/fill-form': {
+    name: 'Isi borang PDF',
+    seoTitle: 'Isi borang PDF dalam talian, percuma, tanpa muat naik | Nhako Tools',
+    blurb: 'Taip ke dalam medan borang PDF dan simpan.',
+    description: 'Isi borang PDF dalam pelayar anda: setiap medan disenaraikan mengikut halaman, mudah di telefon, jawapan boleh dikunci sebelum dihantar. Percuma, tiada muat naik.',
+    keywords: ['isi borang pdf', 'isi pdf', 'borang pdf', 'pdf boleh diisi', 'taip dalam pdf'],
+    about: 'Lepaskan PDF yang ada medan boleh diisi dan setiap medan muncul di sini sebagai input biasa mengikut susunan halaman: kotak teks, kotak tanda, senarai dan pilihan. Taip jawapan anda, pilih sama ada untuk mengunci jawapan ke dalam halaman, dan simpan. Mengunci (meratakan) menjadikan jawapan dicetak dan dipaparkan sama dalam setiap pembaca dan tidak boleh diubah, sesuai untuk borang yang akan dihantar. Semuanya berlaku dalam pelayar anda, jadi borang dan jawapan anda tidak pernah meninggalkan peranti anda.',
+    limits: ['Hanya medan borang sebenar boleh diisi. Borang yang hanya garisan bercetak pada halaman tiada medan: cetak dan isi dengan tangan, atau gunakan Tandatangan PDF untuk meletakkan tandatangan.', 'Jawapan dilukis dalam Helvetica: huruf, nombor dan simbol biasa boleh, emoji dan sesetengah huruf beraksen tidak.', 'Nama medan datang daripada borang itu sendiri, jadi sesetengah borang menunjukkan label yang kabur. Semak dengan pratonton halaman selepas menyimpan.', 'PDF yang dilindungi kata laluan perlu dibuka kuncinya dahulu.'],
+  },
   'pdf/sign': {
     name: 'Tandatangan PDF',
     blurb: 'Lukis atau taip tandatangan dan letakkannya.',

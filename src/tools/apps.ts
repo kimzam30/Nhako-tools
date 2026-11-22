@@ -15,6 +15,7 @@ export const APPS: Record<string, () => Promise<unknown>> = {
   'calc/cgpa': () => import('./calc/cgpa'),
   'pdf/organize': () => import('./pdf/organize'),
   'pdf/sign': () => import('./pdf/sign'),
+  'pdf/fill-form': () => import('./pdf/fill-form'),
   'image/crop': () => import('./image/crop'),
   'media/teleprompter': () => import('./media/teleprompter'),
   'pdf/scan': () => import('./pdf/scan'),

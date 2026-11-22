@@ -10,6 +10,7 @@ import MergePdf from '../components/react/MergePdf';
 import SplitPdf from '../components/react/SplitPdf';
 import JpgToPdf from '../components/react/JpgToPdf';
 import SignPdf from '../components/react/SignPdf';
+import FillPdfForm from '../components/react/FillPdfForm';
 import CropImage from '../components/react/CropImage';
 import Teleprompter from '../components/react/Teleprompter';
 import ScanToPdf from '../components/react/ScanToPdf';
@@ -213,6 +214,7 @@ const wide = wideApp || filePane;
     {id === 'pdf/split' && <SplitPdf client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
     {id === 'pdf/jpg-to-pdf' && <JpgToPdf client:load locale={locale} accept={tool.accept ?? 'image/*'} options={tool.options ?? []} />}
     {id === 'pdf/sign' && <SignPdf client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
+    {id === 'pdf/fill-form' && <FillPdfForm client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
     {id === 'image/crop' && <CropImage client:load locale={locale} accept={tool.accept ?? 'image/*'} />}
     {id === 'media/teleprompter' && <Teleprompter client:load locale={locale} />}
     {id === 'pdf/scan' && <ScanToPdf client:load locale={locale} />}

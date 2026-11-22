@@ -265,6 +265,17 @@ export const TOOLS: readonly ToolMeta[] = [
     related: ['pdf/protect', 'pdf/organize', 'pdf/page-numbers'],
   },
   {
+    slug: 'fill-form', category: 'pdf', name: 'Fill PDF form', kind: 'app', group: 'mark-up',
+    seoTitle: 'Fill PDF form online, free, no upload | Nhako Tools',
+    blurb: 'Type into a PDF form\'s fields and save it.',
+    description: 'Fill in a PDF form in your browser: every field listed in page order, easy on a phone, answers lockable before you send. Free, nothing uploaded.',
+    keywords: ['fill pdf', 'fill form', 'pdf form', 'fillable pdf', 'form filler', 'acroform', 'type on pdf', 'isi borang pdf', 'borang'],
+    accept: 'application/pdf,.pdf',
+    about: 'Drop a PDF that has fillable fields and each one appears here as an ordinary input in page order: text boxes, tick boxes, lists and choices. Type your answers, choose whether to lock them into the page, and save. Locking (flattening) makes the answers print and display the same in every reader and stops them being changed, which suits a form you are sending in. Everything happens in your browser, so the form and your answers never leave your device.',
+    limits: ['Only real form fields can be filled. A form that is just lines printed on the page has none: print it and fill it by hand, or use Sign PDF to place a signature.', 'Answers are drawn in Helvetica: letters, numbers and common symbols work, emoji and some accented characters do not.', 'Field names come from the form itself, so some forms show cryptic labels. Check against the page preview after saving.', 'Password-protected PDFs must be unlocked first.'],
+    related: ['pdf/sign', 'pdf/protect', 'pdf/compress'],
+  },
+  {
     slug: 'page-numbers', category: 'pdf', name: 'Add page numbers', kind: 'file', group: 'mark-up',
     blurb: 'Number every page, in the style you need.',
     description: 'Add page numbers to a PDF in your browser. Choose the position, style and starting number, and skip the cover page. No upload.',

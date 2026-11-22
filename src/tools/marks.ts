@@ -90,6 +90,11 @@ export const MARKS: Record<string, string> = {
     '<path d="M7.4 17.6L17 7"/><path d="M7.4 12.4L13.2 6.4"/>',
   /* The stroke stays INSIDE the sheet and sits on a ruled line. The first pass
      began it outside the page and it read as a detached hook. */
+  /* Page base, operation: two ruled answer lines, the first with a tick box. */
+  'pdf/fill-form':
+    '<path d="M5 2.6h8.4L17 6.2v15.2H5z"/><path d="M13.4 2.6v3.6H17"/>' +
+    '<path d="M7.4 10.6h2.4v2.4H7.4z"/><path d="M11.4 12.8h3.4"/>' +
+    '<path d="M7.4 17.4h7.4"/>',
   'pdf/sign':
     '<path d="M5 2.6h8.4L17 6.2v15.2H5z"/><path d="M13.4 2.6v3.6H17"/>' +
     '<path d="M7.4 16.8c1.5-3.2 2.7-3.2 3.3-1s1.9 1.1 3.3-1.3"/>' +
