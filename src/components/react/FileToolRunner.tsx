@@ -248,8 +248,8 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); accept(e.dataTransfer?.files ?? null); }}
         aria-disabled={busy && tool.heavy ? true : undefined}
-        className={`drop-zone flex min-h-44 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center ${
-          dragging ? 'border-accent bg-accent-subtle' : 'border-border bg-sunken shadow-[inset_0_1px_0_var(--edge)] hover:border-border-strong'
+        className={`drop-zone flex min-h-52 w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center ${
+          dragging ? 'border-accent bg-accent-subtle' : 'g-line g-wash hover:border-accent'
         } aria-disabled:cursor-wait`}
       >
         <span className="text-sm font-medium">
@@ -360,6 +360,7 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
             onRename={setRename}
             onClear={reset}
             onSave={() => trackEvent(id, 'download')}
+            before={files.reduce((n, f) => n + f.size, 0)}
             t={t}
             idBase={inputId}
           />

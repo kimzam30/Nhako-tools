@@ -1,7 +1,7 @@
 {
  "_readme": "Written by scripts/seo-lastmod.mjs on every build. Commit it with content changes.",
  "pages": {
-  "/": {"hash":"beecae35bd8f0daa","lastmod":"2026-11-22"},
+  "/": {"hash":"a217960c6fe7265e","lastmod":"2026-11-22"},
   "/about": {"hash":"dbf3a788794dcbe0","lastmod":"2026-11-22"},
   "/calc": {"hash":"7e4815eb734faf13","lastmod":"2026-11-22"},
   "/calc/cgpa": {"hash":"197b79d2f4297c57","lastmod":"2026-11-22"},
@@ -50,7 +50,7 @@
   "/media/extract-audio": {"hash":"770f7fa4e8ce8d53","lastmod":"2026-11-22"},
   "/media/teleprompter": {"hash":"3aff2fbd6e03df0f","lastmod":"2026-09-24"},
   "/media/transcribe": {"hash":"4aa950f9106b797d","lastmod":"2026-09-25"},
-  "/ms": {"hash":"f65be54888798c93","lastmod":"2026-11-22"},
+  "/ms": {"hash":"f883a08253a14ad0","lastmod":"2026-11-22"},
   "/ms/about": {"hash":"4a1940d6a6c46811","lastmod":"2026-11-22"},
   "/ms/calc": {"hash":"56ca3b4b3d678e8d","lastmod":"2026-11-22"},
   "/ms/calc/cgpa": {"hash":"2e82ed5a875931ef","lastmod":"2026-11-22"},

@@ -57,7 +57,7 @@ const browse = [
     icon: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>' },
   { href: href('/calc'), label: categoryLabel('calc', locale), current: under('calc'), tile: 'bg-cat-calc',
     icon: '<path d="M5.5 3h13v18h-13z"/><path d="M8.5 6.5h7v3h-7zM8.5 13h1.6M11.2 13h1.6M13.9 13h1.6M8.5 16.5h1.6M11.2 16.5h1.6M13.9 16.5h1.6"/>' },
-  { href: href('/malaysia'), label: t.malaysia, current: under('malaysia'), tile: 'bg-cat-pdf',
+  { href: href('/malaysia'), label: t.malaysia, current: under('malaysia'), tile: 'bg-cat-my',
     icon: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 7.5v5M9.5 10h5"/>' },
 ];
 const site = [
@@ -90,7 +90,7 @@ const chevron = '<path d="M9 5l7 7-7 7"/>';
     BaseLayout), the way the native capsule does. On a tablet the five tabs
     lay the label beside the icon, as iPadOS does.
   */}
-  <ul data-ind-list="tabs" class="ind-list relative isolate flex h-16 items-stretch rounded-full border border-border bg-bg p-1.5 dark:bg-surface">
+  <ul data-ind-list="tabs" class="ind-list relative isolate flex h-16 items-stretch rounded-full border border-border bg-surface p-1.5">
     <li data-ind role="none" aria-hidden="true" class="ind">
       <span class="ind-pill rounded-full bg-accent-subtle"></span>
     </li>
@@ -102,7 +102,7 @@ const chevron = '<path d="M9 5l7 7-7 7"/>';
           data-tab={tab.key}
           data-ind-key={tab.key}
           class:list={[
-            'tab relative flex flex-1 flex-col items-center justify-center gap-1 rounded-full text-2xs font-semibold leading-none transition-[color,opacity] duration-[120ms] active:opacity-60 sm:flex-row sm:gap-2 sm:text-sm',
+            'tab relative flex flex-1 flex-col items-center justify-center gap-1 rounded-full text-2xs font-bold leading-none transition-[color,opacity] duration-[120ms] active:opacity-60 sm:flex-row sm:gap-2 sm:text-sm',
             tab.current ? 'text-accent' : 'text-muted',
           ]}
         >
@@ -127,7 +127,7 @@ const chevron = '<path d="M9 5l7 7-7 7"/>';
         data-ind-key="more"
         data-ind-current={inMore ? '' : undefined}
         class:list={[
-          'tab flex flex-1 flex-col items-center justify-center gap-1 rounded-full text-2xs font-semibold leading-none transition-[color,opacity] duration-[120ms] active:opacity-60 sm:flex-row sm:gap-2 sm:text-sm',
+          'tab flex flex-1 flex-col items-center justify-center gap-1 rounded-full text-2xs font-bold leading-none transition-[color,opacity] duration-[120ms] active:opacity-60 sm:flex-row sm:gap-2 sm:text-sm',
           inMore ? 'text-accent' : 'text-muted',
         ]}
       >

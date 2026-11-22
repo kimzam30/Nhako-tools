@@ -80,7 +80,7 @@ import BackLink from '../components/astro/BackLink.astro';
   category={category}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6" data-group={category}>
     <div class="pt-1 sm:pt-6 sm:pointer-fine:hidden"><BackLink href={href('/')} label={t.breadcrumbTools} locale={locale} /></div>
     <nav aria-label={t.breadcrumb} class="pt-8 text-2xs text-muted max-sm:hidden pointer-coarse:hidden">
       <a href={href('/')} class="transition-colors hover:text-accent pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t.breadcrumbTools}</a>
@@ -88,12 +88,12 @@ import BackLink from '../components/astro/BackLink.astro';
       <span class="text-text">{label}</span>
     </nav>
 
-    <header class="mb-5 mt-1 sm:mb-8 sm:mt-4">
-      <div class="flex items-baseline gap-2.5">
-        <h1 class="text-2xl font-bold tracking-tight">{label}</h1>
-        <span data-numeric class="ml-auto font-mono text-2xs text-muted">{count}</span>
+    <header class="mb-5 mt-1 rounded-xl g-wash px-5 py-6 sm:mb-8 sm:mt-4 sm:px-8 sm:py-8">
+      <div class="flex items-center gap-3">
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{label}</h1>
+        <span data-numeric class="g-chip ml-auto rounded-full px-3 py-1 text-sm font-bold">{count}</span>
       </div>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:mt-3">{t.categoryIntro[category]}</p>
+      <p class="mt-2 max-w-2xl text-base leading-relaxed text-muted sm:mt-3">{t.categoryIntro[category]}</p>
     </header>
 
     {/*

@@ -50,22 +50,6 @@
     display: block;
   }
 
-  /* --- The sky ------------------------------------------------------------ */
-  #sky {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .bfly {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0.85;
-    will-change: transform;
-  }
-
   /* NeraOS: scaleX between 1 and 0.35, alternate, so the wings close and
      open rather than snapping. */
   .flap img, .flap svg {
@@ -83,12 +67,11 @@
     align-items: center;
     gap: 14px;
     padding: 12px 16px;
-    color: var(--nera-ink);
-    background: var(--nera-panel);
-    border: 1px solid var(--nera-line);
-    box-shadow: var(--nera-shadow);
-    border-radius: 0;
-    animation: nera-win-open 0.18s steps(3);
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    animation: nera-win-open 0.25s var(--ease-out);
   }
   .nera-load-body { flex: 1; min-width: 0; }
   .nera-msg {
@@ -105,28 +88,30 @@
     font-size: 12px;
     color: var(--nera-ink-soft);
   }
+  /* Dompet: a rounded track filling smoothly in the group colour. */
   .nera-bar {
-    height: 16px;
-    border: 1px solid var(--nera-line);
-    background: var(--nera-track);
-    padding: 2px;
-    box-shadow: var(--nera-shadow);
+    height: 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    overflow: hidden;
   }
   .nera-fill {
     height: 100%;
     width: 0%;
-    background: repeating-linear-gradient(90deg, var(--nera-pink) 0 8px, var(--nera-lav) 8px 16px);
-    transition: width 0.4s steps(6);
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.35s var(--ease-out);
   }
   /* A job with no measurable progress still fills the bar, and the stripes
      march in whole-stripe steps so it reads as pixels, not a smooth slide. */
+  /* No measurable progress: a short segment slides along the track. */
   .nera-fill[data-indeterminate] {
-    width: 100%;
-    background-size: 16px 100%;
-    animation: nera-march 0.6s steps(2) infinite;
+    width: 35%;
+    animation: nera-slide 1.1s var(--ease-in-out) infinite;
   }
-  @keyframes nera-march {
-    to { background-position: 16px 0; }
+  @keyframes nera-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(290%); }
   }
 
   /* A button that is busy gets the same flapping butterfly the readout has. */
@@ -137,25 +122,28 @@
   }
 
   /* --- Finished and failed ----------------------------------------------- */
+  /* Dompet: a finished job is a white card with the group colour along its
+     top edge, not the NeraOS window it used to be. */
   .nera-done {
-    color: var(--nera-ink);
-    background: var(--nera-panel);
-    border: 1px solid var(--nera-line);
-    box-shadow: var(--nera-shadow);
-    border-radius: 0;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 10px 30px -18px rgb(20 23 26 / 0.35);
+    border-radius: 16px;
   }
   .nera-title {
     font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 800;
+    font-size: 13px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-  .nera-done .nera-title { color: var(--nera-win); }
+  .nera-done .nera-title { color: var(--accent); }
 
   /* NeraOS windows and toasts arrive in three frames, not a smooth ease. */
   [data-status] {
-    animation: nera-win-open 0.18s steps(3) both;
+    animation: nera-win-open 0.25s var(--ease-out) both;
   }
   @keyframes nera-win-open {
     from { transform: scale(0.96); opacity: 0; }
@@ -170,11 +158,9 @@
     inset-inline: 0;
     block-size: 3px;
     transform-origin: left center;
-    animation: nera-sweep 0.4s steps(6) both;
+    animation: nera-sweep 0.5s var(--ease-out) both;
   }
-  [data-status='done']::after {
-    background: repeating-linear-gradient(90deg, var(--nera-pink) 0 8px, var(--nera-lav) 8px 16px);
-  }
+  [data-status='done']::after { background: var(--accent); }
   [data-status='error']::after { background: var(--err); }
   @keyframes nera-sweep {
     from { transform: scaleX(0); }
@@ -222,7 +208,6 @@
   }
 
   @media print {
-    #sky { display: none; }
   }
 
   /* tokens.css already flattens every duration. These assert end states:

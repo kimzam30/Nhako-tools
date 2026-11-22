@@ -1,6 +1,6 @@
 import type { FileToolResult } from '../../tools/types';
 import { bytes, duration } from '../../lib/format';
-import StatusMark, { Petals } from './StatusMark';
+import StatusMark from './StatusMark';
 import CopyButton from './CopyButton';
 import { COFFEE_URL } from '../../lib/community';
 import { community } from '../../i18n/community';
@@ -24,7 +24,7 @@ export interface Finished {
   elapsed?: number;
 }
 
-export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: {
+export function ResultBar({ done, name, onRename, onClear, onSave, before, t, idBase }: {
   done: Finished;
   /** The stem the user typed, or null for the tool's own name. */
   name: string | null;
@@ -32,6 +32,8 @@ export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: 
   onClear: () => void;
   /** Told when Save is pressed (anonymous task events). */
   onSave?: () => void;
+  /** Total size of what went in, for the before → after readout. */
+  before?: number;
   t: IslandStrings;
   /** Prefix for the field ids, unique per tool on the page. */
   idBase: string;
@@ -47,16 +49,22 @@ export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: 
   return (
     <div
       data-status="done"
-      className="nera-done relative flex flex-wrap items-center gap-x-4 gap-y-3 overflow-hidden px-4 py-3"
+      className="nera-done relative flex flex-wrap items-center gap-x-4 gap-y-3 overflow-hidden px-5 py-4"
     >
-      {/* NeraOS: see nera.css for why the finish is the one moment on the
-          critical path that is allowed to move. */}
-      <Petals />
+      {/* Dompet: the butterfly marks the finish, and the result is stated at
+          display size, before and after, so the saving is seen, not read. */}
       <StatusMark kind="done" />
 
       <div className="min-w-0 flex-1">
         <p className="nera-title">{t.doneLabel}</p>
-        <p data-numeric className="text-2xs text-muted">{facts}</p>
+        {before !== undefined && before > 0 && (
+          <p data-numeric data-size-readout className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <span className="text-base font-semibold text-muted line-through decoration-2 sm:text-lg">{bytes(before)}</span>
+            <span aria-hidden="true" className="text-lg text-muted">→</span>
+            <span>{bytes(done.size)}</span>
+          </p>
+        )}
+        <p data-numeric className="text-xs text-muted">{facts}</p>
       </div>
 
       <div className="flex items-center gap-2">

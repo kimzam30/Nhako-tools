@@ -408,3 +408,37 @@
 
 /* The Android app may not link to outside payments (see BaseLayout). */
 html[data-app='android'] :is([data-coffee], a[href^='https://buymeacoffee.com']) { display: none !important; }
+
+/* --- Group colour (Dompet) -------------------------------------------------
+   One colour per tool group, set once on any element with data-group and used
+   by everything inside it: a tile's chip, a breadcrumb, a drop area, a Save
+   button. The soft fills are mixed from the same ink, so they follow the
+   theme without a second set of values. */
+[data-group] { --c: var(--accent); --on-c: var(--accent-on); }
+[data-group='pdf'] { --c: var(--cat-pdf); --on-c: var(--on-cat); }
+[data-group='image'] { --c: var(--cat-image); --on-c: var(--on-cat); }
+[data-group='media'] { --c: var(--cat-media); --on-c: var(--on-cat); }
+[data-group='calc'] { --c: var(--cat-calc); --on-c: var(--on-cat); }
+[data-group='dev'] { --c: var(--cat-dev); --on-c: var(--on-cat); }
+[data-group='my'] { --c: var(--cat-my); --on-c: var(--on-cat); }
+/* Inside a group the accent IS the group colour: every button, drop zone,
+   focus ring and link a tool already draws in the accent takes the colour of
+   the tile you tapped, with no per-component change. The header and footer sit
+   outside any group, so the brand magenta stays there. */
+[data-group]:is([data-group='pdf'], [data-group='image'], [data-group='media'], [data-group='calc'], [data-group='dev'], [data-group='my']) {
+  --accent: var(--c);
+  --accent-hover: color-mix(in srgb, var(--c) 86%, var(--text));
+  --accent-on: var(--on-c);
+  --accent-subtle: color-mix(in srgb, var(--c) 10%, var(--surface));
+  --accent-ring: var(--c);
+}
+@utility g-ink { color: var(--c); }
+@utility g-chip { background: color-mix(in srgb, var(--c) 12%, var(--surface)); color: var(--c); }
+@utility g-wash { background: color-mix(in srgb, var(--c) 5%, var(--surface)); }
+@utility g-fill { background: var(--c); color: var(--on-c); }
+@utility g-fill-hover { background: color-mix(in srgb, var(--c) 86%, var(--text)); }
+@utility g-line { border-color: color-mix(in srgb, var(--c) 45%, var(--surface)); }
+
+/* The home hero: a card washed in the brand magenta, the butterfly beside it. */
+.hero-card { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+.hero-fly { color: var(--accent); opacity: 0.9; }

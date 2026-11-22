@@ -44,7 +44,7 @@ const themes = [
   ['dark', dark],
 ] as const;
 
-const CATEGORY_HUES = ['--cat-pdf', '--cat-calc', '--cat-image', '--cat-dev', '--cat-media'] as const;
+const CATEGORY_HUES = ['--cat-pdf', '--cat-calc', '--cat-image', '--cat-dev', '--cat-media', '--cat-my'] as const;
 
 describe('brand pink', () => {
   it('is unchanged: #FF91E7 is fixed', () => {
@@ -101,6 +101,13 @@ describe.each(themes)('%s theme contrast', (_name, scope) => {
 
   it('focus ring meets non-text contrast against the background', () => {
     expect(contrast(t('--accent-ring'), t('--bg'))).toBeGreaterThanOrEqual(AA_LARGE);
+  });
+});
+
+describe.each(themes)('%s group buttons', (_name, scope) => {
+  const t = (name: string) => resolve(scope, name);
+  it('text on every group-coloured button meets AA', () => {
+    for (const hue of CATEGORY_HUES) expect(contrast(t('--on-cat'), t(hue)), hue).toBeGreaterThanOrEqual(AA_TEXT);
   });
 });
 
@@ -190,10 +197,10 @@ describe('type ramp', () => {
 
 describe('one typeface', () => {
   /*
-   * Kim, 2026-09-25: the iOS font everywhere, and only that font. SF Pro is
-   * reached through the system stack (it cannot be licensed as a web font),
-   * so the rule is enforced as: no web font is imported or preloaded anywhere
-   * in the site, and every font-family names the one stack.
+   * Owner, 2026-11-22 (Dompet rebrand): one typeface, Manrope, self-hosted
+   * from /fonts and declared once in tokens.css. It replaced the September
+   * system-font rule. Enforced as: no other web font is imported anywhere, and
+   * no page reaches a font host.
    *
    * The single exception is the typed signature in Sign PDF, which draws the
    * signature itself in a script face and bakes it into the signed PDF. That
@@ -201,10 +208,17 @@ describe('one typeface', () => {
    */
   const SIGNATURE_INK = 'src/components/react/SignPdf.tsx';
 
-  it('uses the San Francisco system stack for both font tokens', () => {
+  it('uses Manrope, falling back to the system stack, for both font tokens', () => {
     const theme = css.match(/@theme inline \{([\s\S]*?)\n\}/)?.[1] ?? '';
-    expect(theme).toMatch(/--font-sans:\s*-apple-system, BlinkMacSystemFont, 'SF Pro Text'/);
+    expect(theme).toMatch(/--font-sans:\s*'Manrope', -apple-system, BlinkMacSystemFont/);
     expect(theme).toMatch(/--font-mono:\s*var\(--font-sans\)/);
+  });
+
+  it('serves Manrope from this site, never a font host, without blocking text', () => {
+    const face = css.match(/@font-face \{([\s\S]*?)\}/)?.[1] ?? '';
+    expect(face).toMatch(/font-family: 'Manrope'/);
+    expect(face).toMatch(/src: url\('\/fonts\/manrope\/manrope-latin-wght\.woff2'\)/);
+    expect(face).toMatch(/font-display: swap/);
   });
 
   it('imports no web font anywhere in the site', async () => {
@@ -219,7 +233,7 @@ describe('one typeface', () => {
         if (!/\.(astro|tsx?|css|mjs)$/.test(name) || /\.test\.ts$/.test(name)) continue;
         const rel = path.slice(root.length - 'src/'.length);
         const text = readFileSync(path, 'utf8');
-        if (/@fontsource|\.woff2?['"?]|fonts\.googleapis/.test(text) && !rel.endsWith(SIGNATURE_INK)) offenders.push(rel);
+        if (/@fontsource|\.woff2?['"?]|fonts\.googleapis/.test(text) && !rel.endsWith(SIGNATURE_INK) && !rel.endsWith('src/styles/tokens.css')) offenders.push(rel);
       }
     };
     walk(root);

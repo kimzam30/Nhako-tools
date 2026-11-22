@@ -13,6 +13,31 @@ const { locale } = Astro.props;
 const t = ui(locale);
 const home = new URL(localePath(locale, '/'), 'https://tools.nhako.com').href;
 
+// Dompet: the six group tiles and the three promises, worded per locale here
+// so the rebrand adds no shared strings.
+const L = locale === 'ms';
+const TILE_NOTE: Record<string, string> = {
+  pdf: L ? 'Gabung, kecilkan, tukar, tandatangan' : 'Merge, compress, convert, sign',
+  image: L ? 'Kecilkan, ubah saiz, gambar pasport' : 'Compress, resize, passport photo',
+  media: L ? 'Kecilkan video, transkripsi' : 'Compress video, transcribe',
+  calc: L ? 'Gaji bersih, PNGK' : 'Take-home pay, CGPA',
+  dev: L ? 'JSON, QR, Base64, beza teks' : 'JSON, QR, Base64, diff',
+  my: L ? 'SPA, gaji, pasport, PNGK' : 'SPA, salary, passport, CGPA',
+};
+const TILE_ICON: Record<string, string> = {
+  pdf: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
+  media: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',
+  dev: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+  my: '<path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/>',
+};
+const tiles = [
+  ...CATEGORIES.map((c) => ({ key: c, href: localePath(locale, `/${c}`), label: categoryLabel(c, locale), count: toolsIn(c).length })),
+  { key: 'my', href: localePath(locale, '/malaysia'), label: t.malaysia, count: null as number | null },
+];
+const PROMISES = L ? ['Percuma, tiada had', 'Tiada akaun', 'Tiada iklan, selamanya'] : ['Free, no limits', 'No account', 'No ads, ever'];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -36,7 +61,7 @@ const jsonLd = {
   locale={locale}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
     {/*
       A directory hero: the search IS the call to action, and the jobs students
       come for most sit one tap under it. It used to share the row with a typed
@@ -46,33 +71,65 @@ const jsonLd = {
     {/* On a phone the hero is an app's large title: the promise in two
         lines and the search right under it, so the first screen reaches a
         tool rather than a paragraph. The paragraph returns from 640px. */}
-    <section class="pt-5 pb-3 sm:pt-14 sm:pb-6">
-      <h1 class="max-w-3xl text-balance text-[1.75rem] font-bold leading-[1.12] tracking-tight sm:text-4xl">
-        {/* The wedge leads and carries full strength. The mechanism, which is
-            what the tool count describes, supports it. The brief is explicit
-            that privacy-as-mechanism is never the headline, and for a year
-            this said it the other way round. */}
-        {t.heroSubtitle}
-        <span class="block text-muted">{t.heroTitle(TOOLS.length)}</span>
-      </h1>
-      <p class="mt-4 max-w-2xl text-base text-muted max-sm:hidden">{t.heroBody}</p>
-
-      <div class="mt-5 max-w-2xl sm:mt-7">
-        <label for="tool-search" class="sr-only">{t.searchAll}</label>
-        <div class="relative">
-          <svg class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-          </svg>
-          <input
-            id="tool-search"
-            type="search"
-            autocomplete="off"
-            placeholder={t.searchPlaceholder(TOOLS.length)}
-            class="h-12 w-full rounded-lg border border-border-strong bg-surface pl-11 pr-4 text-base outline-none transition-colors placeholder:text-muted hover:border-accent focus:border-accent"
-          />
+    <section class="pt-4 sm:pt-7">
+      <div class="hero-card relative overflow-hidden rounded-xl px-5 py-6 sm:px-9 sm:py-9">
+        <div class="relative z-10 max-w-2xl">
+          <h1 class="text-balance text-[1.75rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.6rem]">
+            {t.heroSubtitle}
+            <span class="block text-muted">{t.heroTitle(TOOLS.length)}</span>
+          </h1>
+          <p class="mt-3 max-w-xl text-base text-muted max-sm:hidden">{t.heroBody}</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label={L ? 'Janji kami' : 'Our promises'}>
+            {PROMISES.map((p) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-bold shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
+                <svg class="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-5 sm:mt-6">
+            <label for="tool-search" class="sr-only">{t.searchAll}</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                id="tool-search"
+                type="search"
+                autocomplete="off"
+                placeholder={t.searchPlaceholder(TOOLS.length)}
+                class="h-14 w-full rounded-full border border-border bg-surface pl-12 pr-5 text-base shadow-[0_6px_20px_-12px_rgb(20_23_26/0.35)] outline-none transition-colors placeholder:text-muted hover:border-border-strong focus:border-accent"
+              />
+            </div>
+            <p id="search-status" role="status" class="mt-2 h-4 pl-5 text-2xs text-muted" data-template={t.searchCount(1111, 2222)}></p>
+          </div>
         </div>
-        <p id="search-status" role="status" class="mt-2 h-4 text-2xs text-muted max-sm:mt-1.5" data-template={t.searchCount(1111, 2222)}></p>
+        {/* The brand mark: one butterfly, the Nhako motif, drawn smooth. */}
+        <svg class="hero-fly pointer-events-none absolute -right-6 top-1/2 hidden h-56 w-72 -translate-y-1/2 lg:block" viewBox="0 0 24 18" aria-hidden="true">
+          <path d="M12 9C9 2 3 0 1.5 2.5S4 10 9 10.5C4 12 3 16 5.5 17S11 14 12 10c1 4 4 8 6.5 7s1.5-5-3.5-6.5c5-.5 9-5.5 7.5-8S15 2 12 9z" fill="currentColor" />
+        </svg>
       </div>
+    </section>
+
+    {/* One tile per tool group, each in its own colour: where to go, at a
+        glance, the way a super-app home lists its services. */}
+    <section aria-label={L ? 'Kumpulan alat' : 'Tool groups'} class="pt-5">
+      <ul class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-6">
+        {tiles.map((tile) => (
+          <li class="flex" data-group={tile.key}>
+            <a href={tile.href} class="group-tile flex w-full flex-col gap-2.5 rounded-lg border border-border bg-surface p-3.5 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:g-line max-sm:items-center max-sm:text-center sm:p-4">
+              <span class="g-chip grid size-11 place-items-center rounded-md sm:size-12">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={TILE_ICON[tile.key]} />
+              </span>
+              <span class="flex flex-col">
+                <span class="text-sm font-extrabold sm:text-base">{tile.label}</span>
+                {tile.count !== null && <span class="g-ink mt-0.5 text-xs font-bold max-sm:hidden">{tile.count} {L ? 'alat' : 'tools'}</span>}
+                <span class="mt-0.5 text-xs leading-snug text-muted max-sm:hidden">{TILE_NOTE[tile.key]}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     {/*
@@ -82,26 +139,26 @@ const jsonLd = {
       tablet up. Seven tools plus a way into the full list make an even 4 x 2
       on a desktop and 2 x 4 on a phone, so no row ends ragged.
     */}
-    <section aria-labelledby="popular-heading" class="pb-6" data-popular>
+    <section aria-labelledby="popular-heading" class="pb-6 pt-8" data-popular>
       <div class="mb-3 sm:mb-4">
-        <h2 id="popular-heading" class="text-base font-bold tracking-tight">{t.popular}</h2>
+        <h2 id="popular-heading" class="text-xl font-extrabold tracking-tight">{t.popular}</h2>
         <p class="mt-0.5 text-sm text-muted max-sm:hidden">{t.popularHint}</p>
       </div>
       <ul class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         {popularLinks(locale).map((p) => (
-          <li class="flex">
+          <li class="flex" data-group={p.tool.category}>
             <a
               href={p.href}
-              class="popular-card group/pop relative flex w-full items-start gap-3 rounded-xl border border-border bg-surface p-3 shadow-[inset_0_1px_0_var(--edge)] transition-[border-color,transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-accent hover:bg-bg focus-visible:border-accent active:bg-sunken max-sm:items-center max-sm:gap-2.5 max-sm:p-2.5 max-xs:flex-col max-xs:gap-2 max-xs:text-center sm:p-3.5"
+              class="popular-card group/pop relative flex w-full items-center gap-3 rounded-lg border border-border bg-surface p-3 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:g-line focus-visible:border-accent active:bg-sunken max-sm:gap-2.5 max-sm:p-2.5 max-xs:flex-col max-xs:gap-2 max-xs:text-center sm:p-3.5"
             >
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-bg transition-colors duration-150 group-hover/pop:border-accent/30 group-hover/pop:bg-accent-subtle sm:size-11">
+              <span class="g-chip grid size-10 shrink-0 place-items-center rounded-md sm:size-11">
                 <ToolIcon tool={p.tool} />
               </span>
               <span class="flex min-w-0 flex-1 flex-col">
-                <span class="pr-4 text-sm font-semibold leading-snug transition-colors group-hover/pop:text-accent">{p.name}</span>
+                <span class="pr-4 text-sm font-bold leading-snug">{p.name}</span>
                 <span class="mt-0.5 text-xs leading-snug text-muted line-clamp-2 max-sm:hidden">{p.blurb}</span>
               </span>
-              <svg class="absolute right-3 top-3.5 hidden size-4 -translate-x-1 text-accent opacity-0 transition-[opacity,transform] duration-150 group-hover/pop:translate-x-0 group-hover/pop:opacity-100 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="g-ink absolute right-3 top-1/2 hidden size-4 -translate-x-1 -translate-y-1/2 opacity-0 transition-[opacity,transform] duration-150 group-hover/pop:translate-x-0 group-hover/pop:opacity-100 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
@@ -110,7 +167,7 @@ const jsonLd = {
         <li class="flex">
           <a
             href={`#${CATEGORIES[0]}`}
-            class="group/pop flex min-h-[3.75rem] w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong p-3 text-sm font-semibold text-muted transition-colors duration-150 hover:border-accent hover:bg-accent-subtle hover:text-accent active:bg-sunken sm:p-3.5"
+            class="group/pop flex min-h-[3.75rem] w-full items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong p-3 text-sm font-bold text-muted transition-colors duration-150 hover:border-accent hover:bg-accent-subtle hover:text-accent active:bg-sunken sm:p-3.5"
           >
             {t.allTools(TOOLS.length)}
             <svg class="size-4 transition-transform duration-150 group-hover/pop:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,10 +197,10 @@ const jsonLd = {
         ? groups.flatMap((group) => toolsIn(category).filter((tool) => tool.group === group.id))
         : toolsIn(category);
       return (
-        <section id={category} class="scroll-mt-20 pb-4 pt-6 sm:pt-8" data-category-section={category}>
+        <section id={category} class="scroll-mt-20 pb-4 pt-6 sm:pt-8" data-category-section={category} data-group={category}>
           <div class="mb-2.5 flex items-baseline gap-2.5 px-1 sm:mb-4 sm:px-0">
-            <h2 class="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
-              <a href={localePath(locale, `/${category}`)} class="transition-colors hover:text-accent pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:-my-3.5">
+            <h2 class="text-lg font-extrabold tracking-tight">
+              <a href={localePath(locale, `/${category}`)} class="transition-colors hover:g-ink pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:-my-3.5">
                 {categoryLabel(category, locale)}
               </a>
             </h2>
