@@ -128,7 +128,6 @@
     color: var(--text);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--accent);
     box-shadow: 0 10px 30px -18px rgb(20 23 26 / 0.35);
     border-radius: 16px;
   }
