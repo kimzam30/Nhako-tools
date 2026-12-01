@@ -92,7 +92,7 @@ your file never appears in it.
 | **Size presets** | Pages like [Compress PDF to 500 KB](https://tools.nhako.com/pdf/compress/500kb) and [Compress image to 100 KB](https://tools.nhako.com/image/compress/100kb) open with the target already set |
 | **Light and dark** | Light by default; dark from the toggle in the header, remembered per browser |
 | **Installable** | An app on Android, iPhone, iPad, Mac, Windows and ChromeOS, with offline support ([below](#install-it-as-an-app)) |
-| **NeraOS details** | Pixel butterflies drift behind the page; loading and finished states use the NeraOS boot bar, pops and petals. All of it stops under "reduce motion" |
+| **Dompet look** | Colour-coded tool groups, smooth butterfly brand mark, super-app category tiles and a phone bottom tab bar. Motion stops under "reduce motion" |
 
 ## Tools
 
@@ -125,6 +125,7 @@ your file never appears in it.
 | [Print handouts](https://tools.nhako.com/pdf/n-up) | 2, 4, 6, 8, 9 or 16 pages per A4 or Letter sheet, upright even for sideways pages |
 | [Grayscale PDF](https://tools.nhako.com/pdf/grayscale) | Black and white for cheaper printing, at 150 or 300 dpi, chosen pages only |
 | [Repair PDF](https://tools.nhako.com/pdf/repair) | Rebuilds a broken cross-reference with qpdf, falls back to an object-by-object rebuild, and checks the result opens |
+| [Fill PDF form](https://tools.nhako.com/pdf/fill-form) | Fill AcroForm fields in page order on phone or desktop, with optional answer locking (flatten) |
 
 ### Media `/media/*`
 
@@ -319,7 +320,7 @@ File System, on the device only.
 
 What the browser does request:
 
-- The page and its JavaScript, from this domain. No web fonts: the site uses the system font (San Francisco on Apple devices). Sign PDF alone loads a handwriting face, for typed signatures.
+- The page, its JavaScript and its typeface (Manrope, self-hosted Latin subset, ~24.5 KB), all from this domain. Sign PDF alone loads a handwriting face for typed signatures, also from this domain.
 - For the media tools, the ffmpeg WebAssembly core (~31 MB), also from this domain,
   cached after first use.
 - For `Audio to text`, the ONNX runtime (~10 MB) from this domain, and the Whisper
@@ -401,7 +402,7 @@ to inline if a worker cannot start.
 ```
 src/
   tools/        registry.ts (every tool's metadata) and loaders.ts (their code, loaded on demand)
-  components/   astro/ (nav, tab bar, palette, install card, butterflies) and react/ (Preact islands)
+  components/   astro/ (nav, tab bar, palette, install card) and react/ (Preact islands)
   pages/        one prerendered page per tool, category and preset; ms/ mirrors it in Malay
   lib/          engines: pdf, ffmpeg, OCR, LibreOffice, qpdf, camera, relay, sprites
   i18n/         every string, in English and Malay
@@ -503,27 +504,13 @@ social images.
 
 <br clear="left">
 
-**NeraOS.** The butterflies, the loading and finished states, and the logo's
-palette come from [NeraOS](https://github.com/kimzam30/NeraOS), with the
-sprites copied cell for cell into `src/lib/butterfly.ts`. Everything NeraOS
-lives in `src/styles/nera.css`, so the line between it and the rest of the site
-stays visible. Its win colour was nudged from `#b34a7d` to `#aa4677` to pass AA
-on its own panel; `nera.test.ts` checks every gradient stop.
+**Dompet & butterfly mark.** The site uses the Dompet super-app layout (cool light-grey ground, white rounded surfaces, colour-coded tool groups) with a single smooth butterfly brand mark for the hero and task status states. Progress and status transitions live in `src/styles/nera.css` and respect `prefers-reduced-motion`.
 
-**Type.** One typeface, San Francisco, the Apple system font. Apple licenses SF
-Pro only for Apple-platform mock-ups, so it is reached through the system font
-stack rather than served: it is SF on iPhone, iPad and Mac, and each other
-device's own interface face elsewhere. No web font is downloaded; a token test
-fails the build on any import.
+**Type.** One typeface: self-hosted variable `Manrope` (weights 400–800, Latin subset, ~24.5 KB, `font-display: swap`), preloaded from this domain with system sans-serif fallback and tabular numerals (`tnum`) for all figures.
 
-**Colour.** `#FF91E7` is the Nhako brand accent. It is pale, so it cannot carry
-text on a light background (white on it is 2.01:1, well under the 4.5:1 AA
-threshold). It is kept as the identity colour, and deepened variants are
-derived for interactive elements. The token test enforces this.
+**Colour.** `#FF91E7` is the Nhako brand accent. Because it is pale, deepened magenta (`#c7009b` light) and AA-safe per-group colours (PDF red, Image blue, Media violet, Calculator green, Developer teal, Malaysia amber) drive interactive controls. `tokens.test.ts` enforces contrast.
 
-The visual system and the reasoning behind it live in
-[`.design/nhako-tools-rebuild/`](.design/nhako-tools-rebuild/): the brief,
-information architecture, and screenshots.
+The visual system is documented in [`DESIGN.md`](DESIGN.md).
 
 ## Roadmap
 

@@ -233,7 +233,7 @@ describe('one typeface', () => {
         if (!/\.(astro|tsx?|css|mjs)$/.test(name) || /\.test\.ts$/.test(name)) continue;
         const rel = path.slice(root.length - 'src/'.length);
         const text = readFileSync(path, 'utf8');
-        if (/@fontsource|\.woff2?['"?]|fonts\.googleapis/.test(text) && !rel.endsWith(SIGNATURE_INK) && !rel.endsWith('src/styles/tokens.css')) offenders.push(rel);
+        if (/@fontsource|\.woff2?['"?]|fonts\.googleapis/.test(text) && !rel.endsWith(SIGNATURE_INK) && !rel.endsWith('src/styles/tokens.css') && !rel.endsWith('src/layouts/BaseLayout.astro')) offenders.push(rel);
       }
     };
     walk(root);
