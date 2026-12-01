@@ -228,11 +228,15 @@ export default function ResultPreview({ blob, locale = 'en' }: { blob: Blob; loc
 
       {view.pages > 1 && (
         <div className="mt-2.5 flex items-center justify-center gap-2">
-          <PageButton label={t.prev} disabled={view.page <= 1} onClick={() => void step(-1)}>←</PageButton>
+          <PageButton label={t.prev} disabled={view.page <= 1} onClick={() => void step(-1)}>
+            <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </PageButton>
           <span data-page-indicator data-numeric className="min-w-24 text-center text-2xs text-muted">
             {view.page} / {view.pages}
           </span>
-          <PageButton label={t.next} disabled={view.page >= view.pages} onClick={() => void step(1)}>→</PageButton>
+          <PageButton label={t.next} disabled={view.page >= view.pages} onClick={() => void step(1)}>
+            <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </PageButton>
         </div>
       )}
     </Shell>

@@ -81,11 +81,7 @@ export const groupLabel = (category: Category, id: string): string =>
   groupsIn(category).find((g) => g.id === id)?.label ?? id;
 
 /**
- * Category order in the nav: catalogue weight, heaviest first.
- *
- * Calculators is deliberately absent. One tool does not earn a slot in a row
- * of five, and it stays reachable from the homepage, the footer and the
- * Malaysia page. Phase 5 of the expansion plan fills it, at which point it
- * belongs here.
+ * Category order in the nav: catalogue weight, with Calculators promoted
+ * alongside the primary groups for the Dompet super-app navigation.
  */
-export const NAV_CATEGORIES: readonly Category[] = ['pdf', 'image', 'media', 'dev'];
+export const NAV_CATEGORIES: readonly Category[] = ['pdf', 'image', 'calc', 'media', 'dev'];

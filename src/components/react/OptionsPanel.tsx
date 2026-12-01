@@ -25,19 +25,19 @@ export default function OptionsPanel({
   const columned = shown.filter((s) => s.kind !== 'toggle').length > 1;
 
   return (
-    <div className={`grid gap-x-6 gap-y-4 ${columned ? 'sm:grid-cols-2' : 'max-w-sm'}`}>
+    <div className={`grid gap-x-5 gap-y-4 ${columned ? 'sm:grid-cols-2 lg:grid-cols-1' : ''}`}>
       {shown.map((spec) => {
         const id = `opt-${spec.key}`;
         const value = values[spec.key];
         return (
-          <div key={spec.key} className={spec.kind === 'toggle' ? 'sm:col-span-2' : ''}>
+          <div key={spec.key} className={spec.kind === 'toggle' ? 'sm:col-span-2 lg:col-span-1' : ''}>
             {spec.kind === 'toggle' ? (
               // An iOS Settings row: the words on the left, the switch on the
               // right. Still a real checkbox underneath (app.css .switch).
               <label htmlFor={id} data-no-press className="flex cursor-pointer items-center gap-3 pointer-coarse:min-h-11">
                 <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5">
-                  <span className="text-sm">{spec.label}</span>
-                  {spec.help && <span className="text-xs text-muted">{spec.help}</span>}
+                  <span className="text-sm max-sm:text-base">{spec.label}</span>
+                  {spec.help && <span className="text-xs text-muted max-sm:text-base">{spec.help}</span>}
                 </span>
                 <input
                   id={id} type="checkbox" role="switch" disabled={disabled}
@@ -115,7 +115,7 @@ export default function OptionsPanel({
                   />
                 )}
 
-                {spec.help && <p className="mt-1 text-xs leading-snug text-muted">{spec.help}</p>}
+                {spec.help && <p className="mt-1 text-xs leading-snug text-muted max-sm:text-base">{spec.help}</p>}
               </>
             )}
           </div>

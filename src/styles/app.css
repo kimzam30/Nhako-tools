@@ -325,6 +325,21 @@
   .chip-scroller > * { flex-shrink: 0; }
 }
 
+/* Styled native <select> across the app: crisp custom chevron, consistent
+   padding, and clean focus ring instead of each OS's raw dropdown chrome. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b636c' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 16px 16px;
+}
+[data-theme='dark'] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
 /* Form fields on a touch screen. Unlayered for the same reason: the fields
    carry text-sm and h-9 utilities, which a layered rule cannot beat, and the
    first version of this rule (in @layer base) measured as doing nothing.

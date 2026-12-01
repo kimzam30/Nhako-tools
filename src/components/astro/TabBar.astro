@@ -29,9 +29,11 @@ const other: Locale = locale === 'en' ? 'ms' : 'en';
 const href = (p: string) => localePath(locale, p);
 const under = (segment: string) => path === `/${segment}` || path.startsWith(`/${segment}/`);
 
-// Everything the More sheet leads to. When the page is one of these, More is
-// the tab that lights up, because that is where the reader came in.
-const moreSections = ['media', 'dev', 'calc', 'malaysia', 'feedback', 'about', 'privacy'];
+// Option 7B (owner pick, 2026-12-02): Home · Tools · Saved · Malaysia · More.
+// Tool categories light up the Tools tab; site pages light up More.
+const toolSections = ['pdf', 'image', 'media', 'dev', 'calc'];
+const inTools = toolSections.some(under);
+const moreSections = ['feedback', 'about', 'privacy'];
 const inMore = moreSections.some(under);
 
 // 24-unit glyphs in the marks' drawing language: 1.5 stroke, butt caps,
@@ -39,26 +41,28 @@ const inMore = moreSections.some(under);
 const tabs = [
   { key: 'home', href: href('/'), label: t.navHome, current: path === '/',
     icon: '<path d="M3.5 10.2L12 3.5l8.5 6.7V20.5h-5.6v-6.2H9.1v6.2H3.5z"/>' },
-  { key: 'pdf', href: href('/pdf'), label: categoryLabel('pdf', locale), current: under('pdf'),
-    icon: '<path d="M5.5 2.5h8.8l4.2 4.2v14.8h-13z"/><path d="M14.3 2.5v4.2h4.2"/><path d="M8.5 12.5h7M8.5 16h7"/>' },
-  { key: 'image', href: href('/image'), label: categoryLabel('image', locale), current: under('image'),
-    icon: '<path d="M3 4.5h18v15H3z"/><path d="M3 16.5l5.2-5.2 4.3 4.3 3-3 5.5 5.5"/><path d="M16.2 7.5h1.6v1.6h-1.6z"/>' },
-  { key: 'favourites', href: href('/favourites'), label: t.favorites, current: path === '/favourites',
+  { key: 'tools', href: href('/pdf'), label: locale === 'ms' ? 'Alat' : 'Tools', current: inTools,
+    icon: '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>' },
+  { key: 'favourites', href: href('/favourites'), label: locale === 'ms' ? 'Disimpan' : 'Saved', current: path === '/favourites',
     icon: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>' },
+  { key: 'malaysia', href: href('/malaysia'), label: t.malaysia, current: under('malaysia'),
+    icon: '<path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/>' },
 ];
-const MORE_ICON = '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>';
+const MORE_ICON = '<circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/>';
 
-// iOS Settings' idiom: a small tinted tile per row. The tiles take the
-// category hues the marks already use, so Media is blue here too.
+// iOS Settings' idiom: a small tinted tile per row. Every tool group lives
+// here so jumping straight to any category from More takes one tap.
 const browse = [
+  { href: href('/pdf'), label: categoryLabel('pdf', locale), current: under('pdf'), tile: 'bg-cat-pdf',
+    icon: '<path d="M5.5 2.5h8.8l4.2 4.2v14.8h-13z"/><path d="M14.3 2.5v4.2h4.2"/>' },
+  { href: href('/image'), label: categoryLabel('image', locale), current: under('image'), tile: 'bg-cat-image',
+    icon: '<path d="M3 4.5h18v15H3z"/><path d="M3 16.5l5.2-5.2 4.3 4.3 3-3 5.5 5.5"/>' },
+  { href: href('/calc'), label: categoryLabel('calc', locale), current: under('calc'), tile: 'bg-cat-calc',
+    icon: '<path d="M5.5 3h13v18h-13z"/><path d="M8.5 6.5h7v3h-7zM8.5 13h1.6M11.2 13h1.6M13.9 13h1.6M8.5 16.5h1.6M11.2 16.5h1.6M13.9 16.5h1.6"/>' },
   { href: href('/media'), label: categoryLabel('media', locale), current: under('media'), tile: 'bg-cat-media',
     icon: '<path d="M3 5h18v14H3z"/><path d="M10 9v6l5-3z" fill="currentColor"/>' },
   { href: href('/dev'), label: categoryLabel('dev', locale), current: under('dev'), tile: 'bg-cat-dev',
     icon: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>' },
-  { href: href('/calc'), label: categoryLabel('calc', locale), current: under('calc'), tile: 'bg-cat-calc',
-    icon: '<path d="M5.5 3h13v18h-13z"/><path d="M8.5 6.5h7v3h-7zM8.5 13h1.6M11.2 13h1.6M13.9 13h1.6M8.5 16.5h1.6M11.2 16.5h1.6M13.9 16.5h1.6"/>' },
-  { href: href('/malaysia'), label: t.malaysia, current: under('malaysia'), tile: 'bg-cat-my',
-    icon: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 7.5v5M9.5 10h5"/>' },
 ];
 const site = [
   { href: href('/feedback'), label: t.navFeedback, current: under('feedback'),

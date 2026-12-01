@@ -72,21 +72,22 @@ const locale = localeFromPath(Astro.url.pathname);
   data-group-id={group}
   class:list={[
     'group/card relative flex flex-col rounded-lg border border-border bg-surface shadow-[inset_0_1px_0_var(--edge)] transition-colors duration-[120ms] hover:border-accent focus-within:border-accent',
+    'in-[.tool-list]:rounded-none in-[.tool-list]:border-0 in-[.tool-list]:shadow-none in-[.tool-list]:hover:bg-sunken',
     // The pressed state is the whole card darkening, as the popular cards do.
     'max-sm:rounded-xl has-[>a:active]:bg-sunken',
     presets.length > 0 && 'max-sm:col-span-2',
   ]}
 >
-  <a href={href} class="flex flex-1 gap-2.5 rounded-lg p-3 pr-11 max-sm:items-center max-sm:rounded-xl max-sm:p-2.5 max-xs:flex-col max-xs:gap-2 max-xs:text-center">
+  <a href={href} class="flex flex-1 items-center gap-2.5 rounded-lg px-3 py-2.5 pr-11 in-[.tool-list]:rounded-none max-sm:min-h-12 max-sm:px-3.5 max-sm:py-2.5">
     {/* The tile exists only on a phone; from 640px it steps aside (contents)
         and the bare mark is nudged so its optical centre sits on the name's
         first baseline. */}
-    <span class="contents max-sm:grid max-sm:size-9 max-sm:shrink-0 max-sm:place-items-center max-sm:rounded-lg max-sm:border max-sm:border-border max-sm:bg-bg">
-      <ToolIcon tool={tool} class="mt-0.5 group-hover/card:text-accent max-sm:mt-0" />
+    <span class="contents max-sm:grid max-sm:size-9 max-sm:shrink-0 max-sm:place-items-center max-sm:rounded-md max-sm:g-chip">
+      <ToolIcon tool={tool} class="group-hover/card:text-accent" />
     </span>
 
     <span class="flex min-w-0 flex-col gap-0.5">
-      <span class="text-sm font-medium transition-colors group-hover/card:text-accent max-sm:font-semibold max-sm:leading-snug">
+      <span class="text-sm font-semibold transition-colors group-hover/card:text-accent max-sm:text-base max-sm:leading-snug">
         {tool.name}
       </span>
       <span class="text-xs leading-snug text-muted max-sm:hidden">{context ?? tool.blurb}</span>

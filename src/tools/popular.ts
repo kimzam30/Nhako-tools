@@ -12,7 +12,7 @@ export const POPULAR: readonly { tool: string; variant?: string }[] = [
   { tool: 'pdf/merge' },
   { tool: 'pdf/jpg-to-pdf' },
   { tool: 'pdf/to-word' },
-  { tool: 'pdf/n-up' },
+  { tool: 'calc/take-home-pay' },
   { tool: 'calc/cgpa' },
   { tool: 'image/passport-photo' },
 ];

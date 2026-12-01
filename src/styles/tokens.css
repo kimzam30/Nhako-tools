@@ -287,6 +287,9 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
+  @media (max-width: 639.98px) {
+    body { font-size: var(--text-base); }
+  }
 
   /* Numbers always line up. They used to do it by switching to a monospace
      face; with one typeface allowed, SF's tabular figures do it instead, and

@@ -148,24 +148,6 @@
     from { transform: scale(0.96); opacity: 0; }
   }
 
-  /* The boot bar completing: the striped fill runs across the top edge in
-     six steps, which is exactly how the NeraOS boot bar moves. */
-  [data-status]::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 3px;
-    transform-origin: left center;
-    animation: nera-sweep 0.5s var(--ease-out) both;
-  }
-  [data-status='done']::after { background: var(--accent); }
-  [data-status='error']::after { background: var(--err); }
-  @keyframes nera-sweep {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
-
   .nera-pop {
     animation: nera-pop 0.5s ease both;
   }
@@ -215,7 +197,7 @@
     .flap img, .flap svg,
     .nera-fill[data-indeterminate],
     .nera-pop, .nera-shake,
-    [data-status], [data-status]::after {
+    [data-status] {
       animation: none !important;
       transform: none !important;
       opacity: 1 !important;

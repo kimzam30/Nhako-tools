@@ -28,7 +28,6 @@ const year = new Date().getFullYear();
       {NAV_CATEGORIES.map((c) => (
         <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, `/${c}`)}>{categoryLabel(c, locale)}</a></li>
       ))}
-      <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, '/calc')}>{categoryLabel('calc', locale)}</a></li>
       <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, '/malaysia')}>{t.malaysia}</a></li>
     </ul>
   </nav>
@@ -67,7 +66,7 @@ const year = new Date().getFullYear();
     remote image would be blocked. Hosting it also keeps their cookies off
     our visitors. The light/dark pair follows the theme toggle.
   */}
-  <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
     <a href="https://dailylaunch.io/" target="_blank" rel="noopener" class="inline-block rounded-[10px] transition-opacity hover:opacity-80">
       <img src="/badges/dailylaunch-light.svg" alt="Featured on DailyLaunch" width="200" height="54" loading="lazy" decoding="async" class="dark:hidden">
       <img src="/badges/dailylaunch-dark.svg" alt="Featured on DailyLaunch" width="200" height="54" loading="lazy" decoding="async" class="hidden dark:block">

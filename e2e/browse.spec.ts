@@ -157,12 +157,12 @@ test.describe('navigation', () => {
     const tabs = page.getByRole('navigation', { name: 'Sections' });
     await expect(tabs).toBeVisible();
     await expect(tabs.locator('[data-tab]')).toHaveCount(5);
-    await expect(tabs.locator('[aria-current="page"]')).toContainText('PDF');
+    await expect(tabs.locator('[aria-current="page"]')).toContainText('Tools');
 
     await tabs.getByRole('button', { name: 'More' }).click();
     const sheet = page.getByRole('dialog', { name: 'More' });
     await expect(sheet).toBeVisible();
-    for (const name of ['Media', 'Developer', 'Calculators', 'Malaysia', 'Feedback', 'About', 'Privacy']) {
+    for (const name of ['PDF', 'Image', 'Calculators', 'Media', 'Developer', 'Feedback', 'About', 'Privacy']) {
       await expect(sheet.getByRole('link', { name, exact: true })).toBeVisible();
     }
     await sheet.getByRole('link', { name: 'Developer', exact: true }).click();

@@ -1,13 +1,10 @@
 import { useMemo } from 'preact/hooks';
-import PixelSprite from './PixelSprite';
+
+const BUTTERFLY_PATH =
+  'M12 9C9 2 3 0 1.5 2.5S4 10 9 10.5C4 12 3 16 5.5 17S11 14 12 10c1 4 4 8 6.5 7s1.5-5-3.5-6.5c5-.5 9-5.5 7.5-8S15 2 12 9z';
 
 /**
- * The done / failed mark, in the NeraOS theme.
- *
- * Done: the butterfly pops in (NeraOS `pop`, the trash-file entrance) and
- * keeps flapping, and a short fall of square petals from the NeraOS finale
- * crosses the panel once. Failed: the butterfly shakes its head, which is
- * exactly what the NeraOS lock screen does on a wrong password.
+ * The done / failed mark, using the smooth Dompet butterfly brand mark.
  *
  * aria-hidden throughout. The live region in the runner already announces
  * the outcome in words, and a screen reader does not need it twice.
@@ -15,14 +12,18 @@ import PixelSprite from './PixelSprite';
 export default function StatusMark({ kind }: { kind: 'done' | 'error' }) {
   if (kind === 'error') {
     return (
-      <span className="nera-shake grid h-8 w-9 shrink-0 place-items-center" aria-hidden="true">
-        <PixelSprite name="butterfly" scale={2} />
+      <span className="nera-shake grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-err-subtle text-err" aria-hidden="true">
+        <svg className="h-5 w-6" viewBox="0 0 24 18" fill="currentColor">
+          <path d={BUTTERFLY_PATH} />
+        </svg>
       </span>
     );
   }
   return (
-    <span className="nera-pop flap grid h-8 w-9 shrink-0 place-items-center" aria-hidden="true">
-      <PixelSprite name="butterfly" scale={2} />
+    <span className="nera-pop flap g-chip grid h-9 w-9 shrink-0 place-items-center rounded-lg" aria-hidden="true">
+      <svg className="h-5 w-6" viewBox="0 0 24 18" fill="currentColor">
+        <path d={BUTTERFLY_PATH} />
+      </svg>
     </span>
   );
 }

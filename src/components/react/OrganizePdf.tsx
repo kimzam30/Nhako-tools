@@ -314,11 +314,21 @@ export default function OrganizePdf({ locale = 'en', accept }: { locale?: Locale
 
             <div className="flex items-center justify-between">
               <div className="contents">
-                <button type="button" data-move="earlier" className={icon} aria-label={`${t.earlier}: ${it.label}`} disabled={i === 0} onClick={() => move(it.id, -1)}>←</button>
-                <button type="button" data-move="later" className={icon} aria-label={`${t.later}: ${it.label}`} disabled={i === items.length - 1} onClick={() => move(it.id, 1)}>→</button>
-                <button type="button" className={icon} aria-label={`${t.left}: ${it.label}`} onClick={() => edit(items.map((x) => (x.id === it.id ? { ...x, turn: (x.turn + 270) % 360 } : x)))}>↺</button>
-                <button type="button" className={icon} aria-label={`${t.right}: ${it.label}`} onClick={() => edit(items.map((x) => (x.id === it.id ? { ...x, turn: (x.turn + 90) % 360 } : x)))}>↻</button>
-                <button type="button" className={icon} aria-label={`${t.remove}: ${it.label}`} onClick={() => edit(items.filter((x) => x.id !== it.id))}>✕</button>
+                <button type="button" data-move="earlier" className={icon} aria-label={`${t.earlier}: ${it.label}`} disabled={i === 0} onClick={() => move(it.id, -1)}>
+                  <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <button type="button" data-move="later" className={icon} aria-label={`${t.later}: ${it.label}`} disabled={i === items.length - 1} onClick={() => move(it.id, 1)}>
+                  <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+                <button type="button" className={icon} aria-label={`${t.left}: ${it.label}`} onClick={() => edit(items.map((x) => (x.id === it.id ? { ...x, turn: (x.turn + 270) % 360 } : x)))}>
+                  <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+                </button>
+                <button type="button" className={icon} aria-label={`${t.right}: ${it.label}`} onClick={() => edit(items.map((x) => (x.id === it.id ? { ...x, turn: (x.turn + 90) % 360 } : x)))}>
+                  <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+                </button>
+                <button type="button" className={icon} aria-label={`${t.remove}: ${it.label}`} onClick={() => edit(items.filter((x) => x.id !== it.id))}>
+                  <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                </button>
               </div>
             </div>
           </li>
