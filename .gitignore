@@ -13,3 +13,6 @@ launch/film/shots
 launch/film/out
 android-build/
 e2e/fixtures/real
+
+# Branch worktrees live here (see docs/WORKTREES.md); each is its own checkout.
+/worktrees/

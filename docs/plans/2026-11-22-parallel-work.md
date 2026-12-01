@@ -8,12 +8,12 @@ Written 2026-11-22 by the main session. Three Claude sessions work on Nhako Tool
 |---|---|---|
 | **Main** (E2E, audit fixes, rebrand, integration) | Testing on desktop and the real devices, merges and deploys, the Dompet rebrand | `docs/qa/2026-11-22-e2e-and-audit.md`, `.impeccable/surfaces/src-views-homeview-astro.md` |
 | **SEO** ("Get tools.nhako.com indexed on Google") | Search Console, Bing, sitemap, off-site checklist, repo About/README | `docs/seo-offsite-checklist.md` |
-| **Growth** ("Rival research") | New tool pages, payroll, task events, model licences | `/mnt/d/Work/reports/Nhako build plan.md` |
+| **Growth** ("Rival research") | New tool pages, payroll, task events, model licences | `docs/research/Nhako build plan.md` |
 
 ## Ground rules
 
 1. **Base commit first.** The main session commits its audit fixes and tests to `main` (the "QA base"). Nobody starts code before that commit exists; `src/tools/run-tool.ts` and `FileToolRunner.tsx` are changed in it.
-2. **One worktree and branch per session**, cut from the QA base: `git worktree add ../Nhako-tools-<name> -b <branch> main`. Nobody edits `/mnt/d/Work/Nhako-tools` itself except the main session; it serves the preview build that device tests run against.
+2. **One worktree and branch per session**, cut from the QA base: `git worktree add worktrees/<name> -b <branch> main` (see `docs/WORKTREES.md`). Nobody edits `/mnt/d/Work/Nhako-tools` itself except the main session; it serves the preview build that device tests run against.
 3. **Stay inside your files** (table below). Need a file someone else owns? Message that session first and agree who edits it.
 4. **Each branch ends in a PR** to `main` with `npm run typecheck && npm test` green and the specs it touches passing.
 5. **The main session merges and deploys.** Before each merge it runs `npx playwright test --project=chromium` plus the real-device suite (`scripts/device-e2e.sh`) against the merged build, and it pushes only with the owner's OK.
@@ -56,7 +56,7 @@ Written 2026-11-22 by the main session. Three Claude sessions work on Nhako Tool
 
 ## Decisions log
 
-- 2026-11-22: QA base landed as `038d578`. SEO works in `/mnt/d/Work/Nhako-tools-seo` on `seo-phase0`; Growth in `/mnt/d/Work/Nhako-tools-growth` on `growth-phase1`.
+- 2026-11-22: QA base landed as `038d578`. SEO works in `worktrees/seo` (was `/mnt/d/Work/Nhako-tools-seo`) on `seo-phase0`; Growth in `worktrees/growth` on `growth-phase1`.
 - 2026-11-22: model licences checked by Growth: ISNet (DIS repack) and ormbg are Apache-2.0; no swap needed; an Apache credits notice ships with the 1.2 copy.
 - 2026-11-22: owner OK required, per action, for: pushes and PRs, GitHub About edits, Supabase migrations and edge-function deploys.
 
@@ -65,3 +65,4 @@ Written 2026-11-22 by the main session. Three Claude sessions work on Nhako Tool
 - Growth adds a tool or preset: tell Main the URL and what a correct output looks like, so it joins the real-file suite.
 - Rebrand changes a component's visible text or labels: Main updates the specs in the same branch.
 - SEO needs a layout or content change for search: message the owner of that file instead of editing it.
+- 2026-12-01: all worktrees moved inside the main folder (`worktrees/rebrand`, `worktrees/growth`, `worktrees/seo`) and the rival research moved to `docs/research/`. Map and rules: `docs/WORKTREES.md`. Work continues from Antigravity; the vault STATE (batcave `Projects/Nhako-tools/STATE.md`) says where each stream stopped.
