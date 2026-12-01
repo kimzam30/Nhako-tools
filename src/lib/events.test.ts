@@ -29,8 +29,19 @@ describe('task events', () => {
     expect(row.error).toBe('tool');
   });
 
-  it('stays off until the table exists, and never throws', () => {
-    expect(EVENTS_ENABLED).toBe(false);
+  it('is on, and never throws even where there is no browser', () => {
+    expect(EVENTS_ENABLED).toBe(true);
     expect(() => trackEvent('pdf/merge', 'run_start')).not.toThrow();
+  });
+});
+
+import { countsHere } from './events';
+
+describe('where events are counted', () => {
+  it('only on the live site, never from localhost, previews or automated browsers', () => {
+    expect(countsHere('tools.nhako.com', false)).toBe(true);
+    expect(countsHere('localhost', false)).toBe(false);
+    expect(countsHere('nhako-tools.vercel.app', false)).toBe(false);
+    expect(countsHere('tools.nhako.com', true)).toBe(false);
   });
 });

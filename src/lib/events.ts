@@ -5,20 +5,20 @@
  * language, phone or desktop, the number of files, a size class for their
  * total (never the size itself), the time taken, and whether a failure was a
  * message the user can act on or a crash. No file names, no file contents, no
- * error text, no cookies, no identifier, no IP address stored (the table has
- * no column for one). Browsers that send Do Not Track or Global Privacy
+ * error text, no cookies, no identifier, and no IP address in the row (the
+ * table has no column for one). Browsers that send Do Not Track or Global Privacy
  * Control send nothing.
  *
  * Rows go into `tool_events`, an insert-only table in the same Supabase
  * project as the feedback form (migration in supabase/migrations/). Sending
  * never blocks or breaks a tool: every failure is swallowed.
  *
- * EVENTS_ENABLED stays false until that migration has been applied; until
- * then trackEvent is a no-op.
+ * The migration was applied to NhakoEcoDB on 2026-11-22 (verified: anon can
+ * insert, cannot read, and malformed rows are refused).
  */
 import { SUPABASE_HOST, SUPABASE_KEY } from './supabase';
 
-export const EVENTS_ENABLED = false;
+export const EVENTS_ENABLED = true;
 
 export type ToolEvent = 'run_start' | 'run_ok' | 'run_error' | 'run_cancel' | 'file_added' | 'download';
 
@@ -76,11 +76,20 @@ function optedOut(): boolean {
   return n.globalPrivacyControl === true || n.doNotTrack === '1';
 }
 
+/**
+ * Only the live site counts. Local builds, previews and every E2E run (desktop
+ * and the real phones, all on localhost) would otherwise fill the table with
+ * test traffic; automated browsers are left out for the same reason.
+ */
+export function countsHere(host: string, webdriver: boolean): boolean {
+  return host === 'tools.nhako.com' && !webdriver;
+}
+
 /** Fire and forget. Never throws, never awaits. */
 export function trackEvent(tool: string, event: ToolEvent, detail: EventDetail = {}): void {
   if (!EVENTS_ENABLED || typeof window === 'undefined' || typeof fetch === 'undefined') return;
   try {
-    if (optedOut()) return;
+    if (optedOut() || !countsHere(location.hostname, navigator.webdriver === true)) return;
     const row = buildRow(tool, event, detail, {
       lang: document.documentElement.lang || 'en',
       coarse: window.matchMedia?.('(pointer: coarse)').matches ?? false,
