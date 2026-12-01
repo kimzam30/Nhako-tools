@@ -32,29 +32,12 @@ test.describe('theme', () => {
   });
 });
 
-test.describe('the NeraOS sky', () => {
-  test('seven butterflies fly behind the page and never catch a click', async ({ page }) => {
+test.describe('the butterfly (Dompet rebrand, 2026-11-22)', () => {
+  test('is one brand mark in the home hero, not a sky of drifting sprites', async ({ page }) => {
     await page.goto('/');
-    const flies = page.locator('#sky .bfly');
-    await expect(flies).toHaveCount(7);
-    const sky = await page.locator('#sky').evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return { z: cs.zIndex, pe: cs.pointerEvents, pos: cs.position, hidden: el.getAttribute('aria-hidden') };
-    });
-    expect(sky).toEqual({ z: '-1', pe: 'none', pos: 'fixed', hidden: 'true' });
-    const before = await flies.first().evaluate((el) => el.style.transform);
-    await page.waitForTimeout(400);
-    const after = await flies.first().evaluate((el) => el.style.transform);
-    expect(after).not.toBe(before);
-  });
-
-  test('is absent for anyone who asked for reduced motion', async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    await page.goto('/');
-    await expect(page.locator('#sky')).toHaveCount(1);
-    await expect(page.locator('#sky .bfly')).toHaveCount(0);
-    await ctx.close();
+    await expect(page.locator('#sky')).toHaveCount(0);
+    await expect(page.locator('.hero-card .hero-fly')).toHaveCount(1);
+    expect(await page.locator('.hero-fly').getAttribute('aria-hidden')).toBe('true');
   });
 });
 
@@ -92,13 +75,13 @@ test.describe('dots', () => {
 });
 
 test.describe('NeraOS states', () => {
-  test('a finished job shows the butterfly, the petals, and the way to feedback and coffee', async ({ page }) => {
+  test('a finished job shows the butterfly, the size before and after, and the way to feedback and coffee', async ({ page }) => {
     await page.goto('/pdf/rotate');
     await page.locator('input[type=file]').setInputFiles(FIXTURE);
     const done = page.locator('[data-status="done"]');
     await expect(done).toBeVisible({ timeout: 20_000 });
-    await expect(done.locator('.nera-pop svg.px')).toBeVisible();
-    await expect(done.locator('.nera-petal').first()).toBeAttached();
+    await expect(done.locator('.nera-pop svg')).toBeVisible();
+    await expect(done.locator('[data-size-readout] svg')).toBeVisible();
     const feedback = done.locator('[data-after-done] a').first();
     const href = new URL(await feedback.getAttribute('href') ?? '', 'http://x');
     expect(href.pathname).toBe('/feedback');
@@ -111,7 +94,7 @@ test.describe('NeraOS states', () => {
     await page.locator('input[type=file]').setInputFiles({ name: 'bad.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 junk') });
     const error = page.locator('[data-status="error"]');
     await expect(error).toBeVisible({ timeout: 20_000 });
-    await expect(error.locator('.nera-shake svg.px')).toBeVisible();
+    await expect(error.locator('.nera-shake svg')).toBeVisible();
     await expect(error.locator('[data-status-message]')).toContainText('bad.pdf');
   });
 });

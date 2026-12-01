@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "direction": "Dompet",
+  "font": {
+    "family": "Manrope",
+    "weights": [400, 500, 600, 700, 800],
+    "selfHosted": true
+  },
+  "tokens": {
+    "light": {
+      "bg": "#f5f6f8",
+      "surface": "#ffffff",
+      "sunken": "#eef0f3",
+      "border": "#e3e6ea",
+      "text": "#14171a",
+      "muted": "#5b636c",
+      "accent": "#c7009b"
+    },
+    "dark": {
+      "bg": "#0e1013",
+      "surface": "#171a1e",
+      "sunken": "#1e2227",
+      "border": "#2a2f35",
+      "text": "#eef0f3",
+      "muted": "#9aa3ad",
+      "accent": "#ff91e7"
+    },
+    "groups": {
+      "pdf": { "light": "#c92a2a", "dark": "#ff8787" },
+      "image": { "light": "#1864ab", "dark": "#74c0fc" },
+      "media": { "light": "#6741d9", "dark": "#b197fc" },
+      "calc": { "light": "#087054", "dark": "#38d9a9" },
+      "dev": { "light": "#0b7285", "dark": "#3bc9db" },
+      "my": { "light": "#a8500a", "dark": "#ffa94d" }
+    }
+  },
+  "navigation": {
+    "desktop": ["home", "pdf", "image", "calc", "media", "dev", "malaysia", "favourites", "feedback"],
+    "mobileTabBar": ["home", "tools", "favourites", "malaysia", "more"]
+  }
+}

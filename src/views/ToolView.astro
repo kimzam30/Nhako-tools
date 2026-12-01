@@ -13,6 +13,7 @@ import SignPdf from '../components/react/SignPdf';
 import CropImage from '../components/react/CropImage';
 import Teleprompter from '../components/react/Teleprompter';
 import ScanToPdf from '../components/react/ScanToPdf';
+import ToolIcon from '../components/astro/ToolIcon.astro';
 import FavButton from '../components/astro/FavButton.astro';
 import BackLink from '../components/astro/BackLink.astro';
 import { TOOLS_BY_ID } from '../tools/registry';
@@ -155,16 +156,16 @@ const wide = wideApp || filePane;
   jsonLd={jsonLd}
   category={tool.category}
 >
-  <div class="mx-auto max-w-6xl px-4 pb-10 pt-1 sm:px-6 sm:pt-10">
+  <div class="mx-auto max-w-7xl px-4 pb-10 pt-1 sm:px-6 sm:pt-8" data-group={tool.category}>
     <div class="sm:pointer-fine:hidden sm:pt-2">
       {variant
         ? <BackLink href={href(`/${id}`)} label={tool.name} locale={locale} />
         : <BackLink href={href(`/${tool.category}`)} label={categoryLabel(tool.category, locale)} locale={locale} />}
     </div>
-    <nav aria-label={t.breadcrumb} class="mb-6 text-2xs text-muted max-sm:hidden pointer-coarse:hidden">
+    <nav aria-label={t.breadcrumb} class="mb-5 text-xs text-muted max-sm:hidden pointer-coarse:hidden">
       <a href={href('/')} class="transition-colors hover:text-accent pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t.breadcrumbTools}</a>
       <span aria-hidden="true"> / </span>
-      <a href={href(`/${tool.category}`)} class="transition-colors hover:text-accent pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{categoryLabel(tool.category, locale)}</a>
+      <a href={href(`/${tool.category}`)} class="g-ink font-bold transition-opacity hover:opacity-80 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{categoryLabel(tool.category, locale)}</a>
       {variant && (
         <>
           <span aria-hidden="true"> / </span>
@@ -176,9 +177,12 @@ const wide = wideApp || filePane;
     {/* On a phone the favourite button is a star beside the title, where an
         app puts its one page action, instead of a full-width row of its own. */}
     <header class="mb-5 mt-1 flex items-start justify-between gap-x-3 gap-y-3 sm:mb-7 sm:mt-0 sm:flex-wrap sm:gap-x-6">
-      <div class="min-w-0">
-        <h1 class="text-2xl font-bold tracking-tight">{name}</h1>
-        <p class="mt-1.5 text-sm text-muted">{variant?.blurb ?? tool.blurb}</p>
+      <div class="flex min-w-0 items-center gap-3.5">
+        <span class="g-chip grid size-12 shrink-0 place-items-center rounded-md max-sm:hidden" aria-hidden="true"><ToolIcon tool={tool} /></span>
+        <div class="min-w-0">
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{name}</h1>
+          <p class="mt-1 text-sm text-muted sm:text-base">{variant?.blurb ?? tool.blurb}</p>
+        </div>
       </div>
       <FavButton id={id} name={tool.name} locale={locale} variant="labelled" />
     </header>
@@ -229,16 +233,16 @@ const wide = wideApp || filePane;
       ]}
     >
       {(variant?.about || tool.about) && (
-        <section data-reveal>
-          <h2 class="mb-2 text-sm font-semibold">{t.whatThisDoes}</h2>
+        <section>
+          <h2 class="mb-2 text-base font-extrabold">{t.whatThisDoes}</h2>
           {variant?.about && <p class="mb-3 text-sm leading-relaxed text-muted max-sm:text-base">{variant.about}</p>}
           {tool.about && <p class="text-sm leading-relaxed text-muted max-sm:text-base">{tool.about}</p>}
         </section>
       )}
 
       {tool.limits && tool.limits.length > 0 && (
-        <section data-reveal>
-          <h2 class="mb-2 text-sm font-semibold">{t.limits}</h2>
+        <section>
+          <h2 class="mb-2 text-base font-extrabold">{t.limits}</h2>
           <ul class="space-y-1.5">
             {tool.limits.map((limit) => (
               <li class="relative pl-4 text-sm leading-relaxed text-muted max-sm:text-base before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2 before:bg-border-strong">
@@ -250,8 +254,8 @@ const wide = wideApp || filePane;
       )}
 
       {tool.category === 'calc' && (
-        <section data-reveal>
-          <h2 class="mb-2 text-sm font-semibold">{t.sources}</h2>
+        <section>
+          <h2 class="mb-2 text-base font-extrabold">{t.sources}</h2>
           <ul class="space-y-1.5">
             {(id === 'calc/cgpa' ? (variant ? [SCALES[variant.defaults.scale as ScaleId].source] : Object.values(GRADE_SOURCES)) : Object.values(PAYROLL_SOURCES)).map((s) => (
               <li class="text-sm leading-relaxed text-muted max-sm:text-base">
@@ -263,25 +267,25 @@ const wide = wideApp || filePane;
         </section>
       )}
 
-      <section data-reveal>
-        <h2 class="mb-2 text-sm font-semibold">{t.isPrivate}</h2>
+      <section>
+        <h2 class="mb-2 text-base font-extrabold">{t.isPrivate}</h2>
         <p class="text-sm leading-relaxed text-muted max-sm:text-base">{t.privateBody} {privacyNote}</p>
       </section>
 
       {presets.length > 0 && (
-        <section data-reveal>
-          <h2 class="mb-3 text-sm font-semibold">{t.presets}</h2>
+        <section>
+          <h2 class="mb-3 text-base font-extrabold">{t.presets}</h2>
           <ul class="flex flex-wrap gap-2">
             {variant && (
               <li>
-                <a href={href(`/${id}`)} class="inline-flex items-center rounded border border-border px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent pointer-coarse:min-h-11 pointer-coarse:px-3.5 pointer-coarse:text-sm">
+                <a href={href(`/${id}`)} class="inline-flex items-center rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-muted transition-colors hover:g-line hover:g-ink pointer-coarse:min-h-11">
                   {tool.name}
                 </a>
               </li>
             )}
             {presets.filter((p) => p.slug !== variant?.slug).map((p) => (
               <li>
-                <a href={href(`/${id}/${p.slug}`)} class="inline-flex items-center rounded border border-border px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent pointer-coarse:min-h-11 pointer-coarse:px-3.5 pointer-coarse:text-sm">
+                <a href={href(`/${id}/${p.slug}`)} class="inline-flex items-center rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-muted transition-colors hover:g-line hover:g-ink pointer-coarse:min-h-11">
                   {p.name}
                 </a>
               </li>
@@ -298,12 +302,12 @@ const wide = wideApp || filePane;
         long void beside the tool. They are a page-level element, not prose
         about the tool, so they belong across the foot of the page. */}
     {related.length > 0 && (
-      <section data-reveal class="mt-12">
-        <h2 class="mb-3 text-sm font-semibold">{t.relatedTools}</h2>
+      <section class="mt-12">
+        <h2 class="mb-3 text-base font-extrabold">{t.relatedTools}</h2>
         <div class="grid gap-2.5 sm:grid-cols-3">
         {related.map((r) => (
-            <a href={href(`/${toolId(r)}`)} class="group rounded-lg border border-border bg-surface p-3 transition-colors duration-[120ms] hover:border-accent hover:bg-sunken active:bg-sunken">
-              <span class="block text-sm font-medium transition-colors group-hover:text-accent">{r.name}</span>
+            <a href={href(`/${toolId(r)}`)} class="group rounded-lg border border-border bg-surface p-4 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:g-line active:bg-sunken" data-group={r.category}>
+              <span class="block text-sm font-bold group-hover:g-ink">{r.name}</span>
               <span class="mt-0.5 block text-xs leading-snug text-muted">{r.blurb}</span>
             </a>
           ))}

@@ -16,27 +16,26 @@ const c = community(locale);
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-12 border-t border-border">
+<footer class="mt-16 border-t border-border bg-surface">
   {/*
     A browse path at the foot of a long tool page. It is the one place a way
     back up into the catalogue belongs on a page that is otherwise about a
     single job.
   */}
   {/* In the app shell the tab bar and the More sheet already are this. */}
-  <nav aria-label={t.browseAll} class="mx-auto max-w-6xl px-4 pt-8 app-shell:hidden sm:px-6">
+  <nav aria-label={t.browseAll} class="mx-auto max-w-7xl px-4 pt-8 app-shell:hidden sm:px-6">
     <ul class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
       {NAV_CATEGORIES.map((c) => (
         <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, `/${c}`)}>{categoryLabel(c, locale)}</a></li>
       ))}
-      <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, '/calc')}>{categoryLabel('calc', locale)}</a></li>
       <li><a class="inline-flex items-center transition-colors hover:text-accent pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center" href={localePath(locale, '/malaysia')}>{t.malaysia}</a></li>
     </ul>
   </nav>
 
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <p class="flex items-center gap-2">
       <Logo />
-      <span class="font-semibold text-text"><span class="text-accent">Nhako</span>Tools</span>
+      <span class="font-extrabold text-text">Nhako Tools</span>
       <span>{t.footerLine}</span>
     </p>
     <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -67,7 +66,7 @@ const year = new Date().getFullYear();
     remote image would be blocked. Hosting it also keeps their cookies off
     our visitors. The light/dark pair follows the theme toggle.
   */}
-  <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
     <a href="https://dailylaunch.io/" target="_blank" rel="noopener" class="inline-block rounded-[10px] transition-opacity hover:opacity-80">
       <img src="/badges/dailylaunch-light.svg" alt="Featured on DailyLaunch" width="200" height="54" loading="lazy" decoding="async" class="dark:hidden">
       <img src="/badges/dailylaunch-dark.svg" alt="Featured on DailyLaunch" width="200" height="54" loading="lazy" decoding="async" class="hidden dark:block">

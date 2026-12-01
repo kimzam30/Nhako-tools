@@ -16,7 +16,7 @@ const index = buildSearchIndex(locale);
 <button
   type="button"
   id="palette-open"
-  class="flex size-8 items-center justify-center gap-2 rounded border border-border text-xs text-muted transition-colors duration-[120ms] hover:border-border-strong hover:text-text pointer-coarse:size-11 xl:pointer-fine:w-auto xl:pointer-fine:px-2.5 app-shell:size-11 app-shell:border-transparent"
+  class="flex size-9 items-center justify-center gap-2 rounded-full border border-border bg-sunken text-sm text-muted transition-colors duration-[120ms] hover:border-border-strong hover:text-text pointer-coarse:size-11 xl:pointer-fine:w-56 xl:pointer-fine:justify-start xl:pointer-fine:px-4 app-shell:size-11 app-shell:border-transparent app-shell:bg-transparent"
   aria-label={t.searchTools}
   aria-keyshortcuts="Control+K Meta+K"
   aria-haspopup="dialog"
@@ -28,7 +28,7 @@ const index = buildSearchIndex(locale);
   {/* The name starts with the visible word "Search" (WCAG 2.5.3), and the
       shortcut hint is hidden from screen readers, which read "⌘" as "place
       of interest sign". aria-keyshortcuts states it properly instead. */}
-  <kbd id="palette-shortcut" aria-hidden="true" class="hidden rounded border border-border px-1 font-mono text-2xs xl:pointer-fine:inline">Ctrl K</kbd>
+  <kbd id="palette-shortcut" aria-hidden="true" class="ml-auto hidden rounded-md border border-border bg-surface px-1.5 font-mono text-2xs xl:pointer-fine:inline">Ctrl K</kbd>
 </button>
 
 {/*
@@ -37,7 +37,7 @@ const index = buildSearchIndex(locale);
   Cancel button, because a phone has no Escape key and no margin to tap.
 */}
 <div id="palette" hidden class="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-[12vh] max-sm:bg-bg max-sm:p-0">
-  <div role="dialog" aria-modal="true" aria-label={t.paletteLabel} class="w-full max-w-lg overflow-hidden rounded-lg border border-border bg-bg shadow-[var(--shadow-overlay)] max-sm:flex max-sm:h-dvh max-sm:max-w-none max-sm:flex-col max-sm:rounded-none max-sm:border-0 max-sm:pt-[env(safe-area-inset-top)] max-sm:shadow-none">
+  <div role="dialog" aria-modal="true" aria-label={t.paletteLabel} class="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-overlay)] max-sm:flex max-sm:h-dvh max-sm:max-w-none max-sm:flex-col max-sm:rounded-none max-sm:border-0 max-sm:pt-[env(safe-area-inset-top)] max-sm:shadow-none">
     <div class="flex items-center border-b border-border max-sm:gap-1 max-sm:px-3 max-sm:py-2">
       <label class="sr-only" for="palette-input">{t.searchTools}</label>
       <input

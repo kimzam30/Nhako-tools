@@ -1,6 +1,6 @@
 import type { FileToolResult } from '../../tools/types';
 import { bytes, duration } from '../../lib/format';
-import StatusMark, { Petals } from './StatusMark';
+import StatusMark from './StatusMark';
 import CopyButton from './CopyButton';
 import { COFFEE_URL } from '../../lib/community';
 import { community } from '../../i18n/community';
@@ -24,7 +24,7 @@ export interface Finished {
   elapsed?: number;
 }
 
-export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: {
+export function ResultBar({ done, name, onRename, onClear, onSave, before, t, idBase }: {
   done: Finished;
   /** The stem the user typed, or null for the tool's own name. */
   name: string | null;
@@ -32,6 +32,8 @@ export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: 
   onClear: () => void;
   /** Told when Save is pressed (anonymous task events). */
   onSave?: () => void;
+  /** Total size of what went in, for the before → after readout. */
+  before?: number;
   t: IslandStrings;
   /** Prefix for the field ids, unique per tool on the page. */
   idBase: string;
@@ -47,28 +49,42 @@ export function ResultBar({ done, name, onRename, onClear, onSave, t, idBase }: 
   return (
     <div
       data-status="done"
-      className="nera-done relative flex flex-wrap items-center gap-x-4 gap-y-3 overflow-hidden px-4 py-3"
+      className="nera-done relative flex flex-col gap-3.5 overflow-hidden px-5 py-4"
     >
-      {/* NeraOS: see nera.css for why the finish is the one moment on the
-          critical path that is allowed to move. */}
-      <Petals />
-      <StatusMark kind="done" />
+      {/* Dompet: the smooth butterfly marks the finish, and the size readout IS
+          the heading (no visible DONE kicker; sr-only preserves screen-reader context). */}
+      <div className="flex items-start gap-3">
+        <StatusMark kind="done" />
 
-      <div className="min-w-0 flex-1">
-        <p className="nera-title">{t.doneLabel}</p>
-        <p data-numeric className="text-2xs text-muted">{facts}</p>
+        <div className="min-w-0 flex-1">
+          <span className="sr-only">{t.doneLabel}</span>
+          {before !== undefined && before > 0 ? (
+            <p data-numeric data-size-readout className="flex flex-wrap items-baseline gap-x-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+              <span className="text-base font-semibold text-muted line-through decoration-2 sm:text-lg">{bytes(before)}</span>
+              <svg className="inline size-4 shrink-0 self-center text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <span>{bytes(done.size)}</span>
+            </p>
+          ) : (
+            <p data-numeric data-size-readout className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+              {bytes(done.size)}
+            </p>
+          )}
+          <p data-numeric className="mt-1 text-xs text-muted max-sm:text-base">{facts}</p>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-2">
         <a
           href={done.url}
           download={saveName}
           onClick={onSave}
-          className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center pointer-coarse:px-5"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-5 py-2.5 text-base font-bold text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover"
         >
           {t.save}
         </a>
-        <button type="button" onClick={onClear} className="rounded border border-border px-3 py-1.5 text-sm text-muted transition-colors hover:border-border-strong hover:text-text pointer-coarse:min-h-11">
+        <button type="button" onClick={onClear} className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-text">
           {t.clear}
         </button>
       </div>

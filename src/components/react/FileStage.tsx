@@ -163,9 +163,15 @@ export default function FileStage({
             </span>
 
             <div className="flex items-center gap-1">
-              <button type="button" data-move="earlier" className={icon} aria-label={`${t.earlier}: ${it.file.name}`} disabled={i === 0} onClick={() => move(it.id, -1)}>←</button>
-              <button type="button" data-move="later" className={icon} aria-label={`${t.later}: ${it.file.name}`} disabled={i === items.length - 1} onClick={() => move(it.id, 1)}>→</button>
-              <button type="button" className={`${icon} ml-auto`} aria-label={`${t.remove}: ${it.file.name}`} onClick={() => remove(it)}>✕</button>
+              <button type="button" data-move="earlier" className={icon} aria-label={`${t.earlier}: ${it.file.name}`} disabled={i === 0} onClick={() => move(it.id, -1)}>
+                <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button type="button" data-move="later" className={icon} aria-label={`${t.later}: ${it.file.name}`} disabled={i === items.length - 1} onClick={() => move(it.id, 1)}>
+                <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+              <button type="button" className={`${icon} ml-auto`} aria-label={`${t.remove}: ${it.file.name}`} onClick={() => remove(it)}>
+                <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+              </button>
             </div>
           </li>
         ))}

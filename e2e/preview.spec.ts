@@ -139,14 +139,13 @@ test.describe('where the preview sits', () => {
     const preview = page.locator('[data-result-preview="pdf"]');
     await expect(preview).toBeVisible({ timeout: 20_000 });
 
-    // The whole point of the two-column shell: an opacity slider and its
-    // effect have to be in one view, or adjusting means scroll, look, scroll
-    // back. Stacked, the preview starts below the options every time.
+    // The whole point of the two-column shell: preview on the left under the
+    // drop area, controls/settings/Save in the sticky right panel.
     const options = page.getByLabel('Opacity');
     const [a, b] = [(await options.boundingBox())!, (await preview.boundingBox())!];
-    expect(b.x).toBeGreaterThan(a.x + a.width);
-    // And it is actually on screen next to them, not miles down the page.
-    expect(b.y).toBeLessThan(a.y + a.height);
+    expect(a.x).toBeGreaterThan(b.x + b.width);
+    // And it is actually on screen beside the right panel, well above the fold.
+    expect(b.y).toBeLessThan(600);
   });
 
   test('the column is reserved before there is a result, so nothing jumps', async ({ page }) => {
@@ -218,8 +217,10 @@ test.describe('renaming the output', () => {
 test.describe('status', () => {
   test('says it finished in words, not only with a mark', async ({ page }) => {
     await run(page, '/pdf/watermark', ['three-pages.pdf']);
-    await expect(page.locator('[data-status="done"]')).toBeVisible();
-    await expect(page.locator('[data-status="done"]').getByText('Done')).toBeVisible();
+    const status = page.locator('[data-status="done"]');
+    await expect(status).toBeVisible();
+    await expect(status).toContainText('Done');
+    await expect(status.locator('[data-size-readout]')).toBeVisible();
   });
 
   test('a failure is announced the same way, and offers a way out', async ({ page }) => {

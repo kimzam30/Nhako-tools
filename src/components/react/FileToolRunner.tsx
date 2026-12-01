@@ -209,19 +209,20 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
 
   return (
     /*
-      TWO COLUMNS ON A WIDE SCREEN: THE CONTROLS, AND WHAT THEY PRODUCE.
+      TWO COLUMNS ON A WIDE SCREEN: WORKSPACE LEFT, CONTROLS + SAVE RIGHT.
 
-      The preview has to sit beside the settings, not under them. Under them it
-      is below the fold on every tool with more than two controls, so adjusting
-      an opacity slider means dragging, scrolling down to look, scrolling back
-      up to drag again. Beside them, the slider and its effect are in one view
-      and the loop closes.
+      Desktop (lg+):
+        Col 1: Drop zone (collapses to a compact bar once a file is chosen) +
+               Selected file info + Live output preview directly underneath.
+        Col 2 (sticky): Settings + Result readout + full-width Save button.
 
-      The right column is sticky, so a long options panel or a long file list
-      cannot scroll the preview away from the control being adjusted.
+      Phone (< lg):
+        Stacks naturally as Drop zone -> Settings & Save -> Preview, so the
+        primary controls and Save sit ahead of a tall document preview.
     */
-    <section className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
-      <div className="flex flex-col gap-5">
+    <section className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-x-6 lg:gap-y-5">
+      {/* Col 1, Row 1: Drop zone + selected file summary */}
+      <div className="flex flex-col gap-3 lg:col-start-1 lg:row-start-1">
       <input
         ref={inputRef}
         id={inputId}
@@ -248,21 +249,25 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); accept(e.dataTransfer?.files ?? null); }}
         aria-disabled={busy && tool.heavy ? true : undefined}
-        className={`drop-zone flex min-h-44 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center ${
-          dragging ? 'border-accent bg-accent-subtle' : 'border-border bg-sunken shadow-[inset_0_1px_0_var(--edge)] hover:border-border-strong'
+        className={`drop-zone flex w-full rounded-xl border-2 border-dashed text-center ${
+          files.length > 0
+            ? 'min-h-14 flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 text-left'
+            : 'min-h-52 flex-col items-center justify-center gap-2 px-6 py-10'
+        } ${
+          dragging ? 'border-accent bg-accent-subtle' : 'g-line g-wash hover:border-accent'
         } aria-disabled:cursor-wait`}
       >
-        <span className="text-sm font-medium">
+        <span className="text-sm font-semibold max-sm:text-base">
           {dragging ? t.dropToStart : files.length > 0 ? t.filesSelected(files.length) : <DropLabel drop={t.dropHere(Boolean(tool.multiple))} tap={t.tapToChoose(Boolean(tool.multiple))} />}
         </span>
-        <span className="text-xs text-muted">
+        <span className="truncate text-xs text-muted max-sm:text-base">
           {files.length > 0
             ? files.map((f) => f.name).join(', ').slice(0, 90)
             : t.runsOnLand}
         </span>
       </button>
 
-      <p className="-mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted">
+      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted max-sm:text-base">
         <span>
           {t.runsInBrowser}{' '}
           <a href={localePath(locale, '/privacy')} className="underline decoration-border underline-offset-2 transition-colors hover:text-accent">
@@ -271,14 +276,17 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
           .
         </span>
         {/* Batch support, stated rather than left to be inferred from a plural. */}
-        <span className="inline-flex items-center rounded border border-border px-1.5 py-0.5 text-2xs">
+        <span className="inline-flex items-center rounded border border-border px-1.5 py-0.5 text-2xs max-sm:text-xs">
           {tool.multiple ? t.multiYes : t.multiNo}
         </span>
       </p>
 
       {/* What was handed to the tool, beside what came back out of it. */}
       {files.length > 0 && <div className="m-rise"><FilePreview files={files} locale={locale} /></div>}
+      </div>
 
+      {/* Col 2 (sticky on desktop): Settings, result readout, and full-width Save */}
+      <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-20">
       {/*
         `stageFirst` tools keep their settings back until there is something to
         apply them to. See ToolMeta.stageFirst for why this is opt-in. The
@@ -293,11 +301,11 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
 
       {stale && !busy && (
         <div className="m-rise flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-sunken px-4 py-3 shadow-[inset_0_1px_0_var(--edge)]">
-          <p className="text-sm text-muted">{t.settingsChanged}</p>
+          <p className="text-sm text-muted max-sm:text-base">{t.settingsChanged}</p>
           <button
             type="button"
             onClick={() => void execute(files, options)}
-            className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover pointer-coarse:min-h-11"
+            className="min-h-11 rounded-md bg-accent px-4 py-1.5 text-sm font-bold text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover"
           >
             {t.runAgain}
           </button>
@@ -306,14 +314,6 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
 
       {/*
         THE RESULT REGION IS PRESENT FROM FIRST PAINT.
-
-        It reads as a gauge at rest, not as a disabled form: a greyed-out button
-        says "you cannot use this yet", a readout at zero says "ready, waiting
-        for input", which is the same fact told the way this product wants it
-        told. It is also why the page stops looking unfinished before anyone has
-        dropped anything, and why CLS stays 0: the space was never going to
-        change. --edge gives it a machined inset rather than a drop shadow.
-
         aria-hidden, because the live region below announces the real result and
         a screen reader does not need to hear three dashes first.
       */}
@@ -326,8 +326,8 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
           <dl className="space-y-1">
             {[t.resultOut, t.resultSize, t.resultTime].map((field) => (
               <div key={field} className="flex items-baseline gap-3">
-                <dt data-numeric className="w-12 shrink-0 text-xs text-muted">{field}</dt>
-                <dd data-numeric className="text-xs text-muted opacity-60">--</dd>
+                <dt data-numeric className="w-12 shrink-0 text-xs text-muted max-sm:text-sm">{field}</dt>
+                <dd data-numeric className="text-xs text-muted opacity-60 max-sm:text-sm">--</dd>
               </div>
             ))}
           </dl>
@@ -347,7 +347,7 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
           <button
             type="button"
             onClick={reset}
-            className="mt-3 inline-flex min-h-11 items-center rounded border border-border px-4 text-sm font-medium transition-colors duration-[120ms] hover:border-border-strong hover:bg-sunken"
+            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-4 text-sm font-medium transition-colors duration-[120ms] hover:border-border-strong hover:bg-sunken"
           >
             {t.cancel}
           </button>
@@ -360,6 +360,7 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
             onRename={setRename}
             onClear={reset}
             onSave={() => trackEvent(id, 'download')}
+            before={files.reduce((n, f) => n + f.size, 0)}
             t={t}
             idBase={inputId}
           />
@@ -371,17 +372,8 @@ export default function FileToolRunner({ tool, locale = 'en', initialOptions }: 
       </div>
       </div>
 
-      {/*
-        The output preview sits OUTSIDE the live region above.
-
-        Inside it, every re-render of the canvas would be announced, so dragging
-        a slider would read the whole panel out again on each settle. The result
-        row states the outcome in words; this shows it.
-
-        It is fed by `held`, not by `phase`, so it survives a re-run and dims
-        instead of disappearing. See the comment on `held`.
-      */}
-      <div className="mt-5 lg:mt-0 lg:sticky lg:top-20">
+      {/* Col 1, Row 2 on desktop (Row 3 on mobile): Output preview under the drop area */}
+      <div className="lg:col-start-1 lg:row-start-2">
         {held ? (
           <div className={`m-rise transition-opacity duration-200 ${busy ? 'opacity-50' : 'opacity-100'}`}>
             <ResultPreview blob={held.result.blob} locale={locale} />
