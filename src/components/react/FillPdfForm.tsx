@@ -176,7 +176,7 @@ export default function FillPdfForm({ locale = 'en', accept }: { locale?: Locale
     <section className="flex flex-col gap-4">
       {fileInput}
       <div className="rounded-lg border border-border bg-surface p-4">
-        <p className="mb-4 text-sm text-muted"><span className="font-medium text-text">{file?.name}</span>, {t.count(fields.filter((f) => !f.readOnly).length)}</p>
+        <p className="mb-4 text-sm text-muted max-sm:text-base"><span className="font-medium text-text">{file?.name}</span>, {t.count(fields.filter((f) => !f.readOnly).length)}</p>
         <div className="flex flex-col gap-6">
           {pages.map((pg) => (
             <fieldset key={String(pg)} className="flex flex-col gap-4">
@@ -213,23 +213,23 @@ export default function FillPdfForm({ locale = 'en', accept }: { locale?: Locale
           ))}
         </div>
 
-        <label htmlFor="ff-flatten" className="mt-6 flex items-start gap-2 text-sm">
-          <input id="ff-flatten" type="checkbox" checked={flatten} onChange={(e) => { setFlatten(e.target.checked); setDone(null); }} className="mt-0.5 size-4 accent-[var(--accent)]" />
-          <span><span className="font-medium">{t.flatten}</span><span className="mt-0.5 block text-xs text-muted">{t.flattenHelp}</span></span>
+        <label htmlFor="ff-flatten" className="mt-6 flex items-start gap-2.5 text-sm max-sm:text-base">
+          <input id="ff-flatten" type="checkbox" checked={flatten} onChange={(e) => { setFlatten(e.target.checked); setDone(null); }} className="mt-1 size-4 accent-[var(--accent)]" />
+          <span><span className="font-semibold">{t.flatten}</span><span className="mt-0.5 block text-xs text-muted max-sm:text-base">{t.flattenHelp}</span></span>
         </label>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" onClick={() => void save()} disabled={busy} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover disabled:opacity-50 pointer-coarse:min-h-11">
+          <button type="button" onClick={() => void save()} disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-5 py-2.5 text-base font-bold text-accent-on transition-colors duration-[120ms] hover:bg-accent-hover disabled:opacity-50 sm:w-auto">
             {busy ? <BusyLabel label={t.working} /> : t.save}
           </button>
-          <button type="button" onClick={clear} className="rounded border border-border px-3 py-1.5 text-sm text-muted transition-colors hover:border-border-strong hover:text-text pointer-coarse:min-h-11">
+          <button type="button" onClick={clear} className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-text sm:w-auto">
             {t.another}
           </button>
         </div>
       </div>
 
       <div aria-live="polite" aria-atomic="true">
-        {done && <ResultBar done={done} name={rename} onRename={setRename} onClear={clear} t={ui} idBase={INPUT_ID} />}
+        {done && <ResultBar done={done} name={rename} onRename={setRename} onClear={clear} onSave={() => trackEvent(TOOL, 'download')} before={file?.size} t={ui} idBase={INPUT_ID} />}
         {error && <ErrorBar message={error} onClear={() => setError(null)} t={ui} />}
       </div>
 

@@ -13,7 +13,9 @@
 import { PDFDocument, degrees } from 'pdf-lib';
 import type { Page } from '@playwright/test';
 import { test, expect, real, fixture, openFromHome, chooseFiles, save, keep, imageInfo, magic, DEVICE } from './support/human';
-import { existsSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 test.skip(!existsSync(real('paper.pdf')), 'run node scripts/fetch-real-fixtures.mjs first');
 test.describe.configure({ timeout: 240_000 });
@@ -126,6 +128,74 @@ test.describe('PDF tools, by hand, on real PDFs', () => {
     const raw = out.bytes.toString('latin1');
     for (const secret of ['880101', 'Ali bin', '4,321', 'Slip gaji']) expect(raw).not.toContain(secret);
     expect((await PDFDocument.load(out.bytes)).getTitle()).toBeUndefined();
+  });
+
+  async function makeBorangForm(): Promise<string> {
+    const doc = await PDFDocument.create();
+    const p1 = doc.addPage([595, 842]);
+    const p2 = doc.addPage([595, 842]);
+    const form = doc.getForm();
+
+    const name = form.createTextField('full_name');
+    name.addToPage(p1, { x: 50, y: 740, width: 250, height: 24 });
+
+    const addr = form.createTextField('address');
+    addr.enableMultiline();
+    addr.addToPage(p1, { x: 50, y: 650, width: 250, height: 60 });
+
+    const state = form.createDropdown('state');
+    state.addOptions(['Selangor', 'Johor', 'Sabah']);
+    state.addToPage(p1, { x: 50, y: 590, width: 160, height: 24 });
+
+    const agree = form.createCheckBox('agree');
+    agree.addToPage(p2, { x: 50, y: 740, width: 18, height: 18 });
+
+    const status = form.createRadioGroup('status');
+    status.addOptionToPage('Single', p2, { x: 50, y: 690, width: 18, height: 18 });
+    status.addOptionToPage('Married', p2, { x: 140, y: 690, width: 18, height: 18 });
+
+    const file = join(tmpdir(), 'nhako-borang-form.pdf');
+    writeFileSync(file, await doc.save());
+    return file;
+  }
+
+  test('fill a 2-page PDF form: 5 fields saved, and locked variant flattens them', async ({ page, shot }, info) => {
+    const borang = await makeBorangForm();
+    await openFromHome(page, 'Fill PDF form');
+    await chooseFiles(page, [borang]);
+
+    await page.getByLabel('Full name').fill('Siti binti Ahmad');
+    await page.getByLabel('Address').fill('No 12 Jalan Ampang\nKuala Lumpur');
+    await page.getByLabel('State').selectOption('Selangor');
+    await page.getByLabel('Agree').check();
+    await page.getByLabel('Status').selectOption('Married');
+
+    await page.getByRole('button', { name: 'Fill and save PDF' }).click();
+    const out = await save(page);
+    await shot('filled');
+    await keep(info, out);
+
+    const loaded = await PDFDocument.load(out.bytes);
+    const f = loaded.getForm();
+    expect(f.getTextField('full_name').getText()).toBe('Siti binti Ahmad');
+    expect(f.getTextField('address').getText()).toContain('Kuala Lumpur');
+    expect(f.getDropdown('state').getSelected()).toEqual(['Selangor']);
+    expect(f.getCheckBox('agree').isChecked()).toBe(true);
+    expect(f.getRadioGroup('status').getSelected()).toBe('Married');
+
+    // Locked / flattened variant: answers become part of the page, zero editable fields left.
+    await page.getByLabel(/Lock the answers/).check();
+    await page.getByRole('button', { name: 'Fill and save PDF' }).click();
+    const flat = await save(page);
+    const flatDoc = await PDFDocument.load(flat.bytes);
+    expect(flatDoc.getForm().getFields()).toHaveLength(0);
+    expect(await pdfText(flat.bytes, 1)).toContain('Siti binti Ahmad');
+  });
+
+  test('/ms/pdf/fill-form explains in Malay when a PDF has no fillable fields', async ({ page }) => {
+    await page.goto('/ms/pdf/fill-form');
+    await chooseFiles(page, [fixture('two-pages.pdf')]);
+    await expect(page.locator('[data-status="error"]')).toContainText('PDF ini tiada medan boleh diisi', { timeout: 20_000 });
   });
 
   test('redact explains itself: nothing matched, and a scan with no text', async ({ page }) => {

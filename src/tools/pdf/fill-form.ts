@@ -67,7 +67,7 @@ export async function readFields(file: File, say: Say): Promise<FormField[]> {
 /** "applicant.name_full" -> "Applicant name full", for a label when the form gives no better one. */
 export function fieldLabel(name: string): string {
   const last = name.split('.').pop() ?? name;
-  const words = last.replace(/[_\-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+  const words = last.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
   return words ? words[0]!.toUpperCase() + words.slice(1) : name;
 }
 
