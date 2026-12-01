@@ -157,7 +157,7 @@ test.describe('navigation', () => {
     const tabs = page.getByRole('navigation', { name: 'Sections' });
     await expect(tabs).toBeVisible();
     await expect(tabs.locator('[data-tab]')).toHaveCount(5);
-    await expect(tabs.locator('[aria-current="page"]')).toContainText('Tools');
+    await expect(tabs.locator('[data-tab][aria-current="page"]')).toContainText('Tools');
 
     await tabs.getByRole('button', { name: 'More' }).click();
     const sheet = page.getByRole('dialog', { name: 'More' });

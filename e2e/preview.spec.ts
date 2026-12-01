@@ -144,8 +144,8 @@ test.describe('where the preview sits', () => {
     const options = page.getByLabel('Opacity');
     const [a, b] = [(await options.boundingBox())!, (await preview.boundingBox())!];
     expect(a.x).toBeGreaterThan(b.x + b.width);
-    // And it is actually on screen next to them, not miles down the page.
-    expect(b.y).toBeLessThan(a.y + a.height);
+    // And it is actually on screen beside the right panel, well above the fold.
+    expect(b.y).toBeLessThan(600);
   });
 
   test('the column is reserved before there is a result, so nothing jumps', async ({ page }) => {

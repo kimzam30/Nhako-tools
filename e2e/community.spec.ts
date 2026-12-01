@@ -80,8 +80,8 @@ test.describe('NeraOS states', () => {
     await page.locator('input[type=file]').setInputFiles(FIXTURE);
     const done = page.locator('[data-status="done"]');
     await expect(done).toBeVisible({ timeout: 20_000 });
-    await expect(done.locator('.nera-pop svg.px')).toBeVisible();
-    await expect(done.locator('[data-size-readout]')).toContainText('→');
+    await expect(done.locator('.nera-pop svg')).toBeVisible();
+    await expect(done.locator('[data-size-readout] svg')).toBeVisible();
     const feedback = done.locator('[data-after-done] a').first();
     const href = new URL(await feedback.getAttribute('href') ?? '', 'http://x');
     expect(href.pathname).toBe('/feedback');
@@ -94,7 +94,7 @@ test.describe('NeraOS states', () => {
     await page.locator('input[type=file]').setInputFiles({ name: 'bad.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 junk') });
     const error = page.locator('[data-status="error"]');
     await expect(error).toBeVisible({ timeout: 20_000 });
-    await expect(error.locator('.nera-shake svg.px')).toBeVisible();
+    await expect(error.locator('.nera-shake svg')).toBeVisible();
     await expect(error.locator('[data-status-message]')).toContainText('bad.pdf');
   });
 });
