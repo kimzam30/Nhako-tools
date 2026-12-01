@@ -179,8 +179,8 @@ export default function FillPdfForm({ locale = 'en', accept }: { locale?: Locale
         <p className="mb-4 text-sm text-muted max-sm:text-base"><span className="font-medium text-text">{file?.name}</span>, {t.count(fields.filter((f) => !f.readOnly).length)}</p>
         <div className="flex flex-col gap-6">
           {pages.map((pg) => (
-            <fieldset key={String(pg)} className="flex flex-col gap-4">
-              <legend className="mb-2 text-sm font-semibold">{pg === null ? t.otherPage : t.page(pg)}</legend>
+            <fieldset key={String(pg)} className="m-0 space-y-4 border-0 p-0">
+              <legend className="mb-2 block text-sm font-semibold">{pg === null ? t.otherPage : t.page(pg)}</legend>
               {fields.filter((f) => f.page === pg).map((f, i) => {
                 const id = `ff-${String(pg)}-${i}`;
                 const text = fieldLabel(f.name);

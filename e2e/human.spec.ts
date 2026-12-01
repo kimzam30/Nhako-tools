@@ -166,6 +166,7 @@ test.describe('PDF tools, by hand, on real PDFs', () => {
 
     await page.getByLabel('Full name').fill('Siti binti Ahmad');
     await page.getByLabel('Address').fill('No 12 Jalan Ampang\nKuala Lumpur');
+    await page.getByLabel('Address').blur();
     await page.getByLabel('State').selectOption('Selangor');
     await page.getByLabel('Agree').check();
     await page.getByLabel('Status').selectOption('Married');
