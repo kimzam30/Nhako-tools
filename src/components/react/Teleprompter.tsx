@@ -298,7 +298,7 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
   // ─── Render ──────────────────────────────────────────────────────────
   const label = 'text-2xs font-semibold uppercase tracking-wider text-muted';
   const card = 'rounded-lg border border-border bg-surface p-4';
-  const field = 'rounded border border-border bg-surface px-2.5 py-1.5 text-sm';
+  const field = 'rounded border border-border bg-surface px-2.5 py-1.5 text-sm transition-colors hover:border-border-strong focus:border-accent pointer-coarse:min-h-11';
   const small = 'rounded border border-border px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-text pointer-coarse:min-h-11 pointer-coarse:px-3.5 pointer-coarse:text-sm';
   const range = (k: 'wpm' | 'fontSize' | 'lineHeight' | 'margin' | 'guide', name: string, min: number, max: number, step: number, show: (v: number) => string, help?: string) => (
     <label className="flex flex-col gap-1.5">
@@ -342,7 +342,7 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
           <span className={label}>{t.scriptLabel}</span>
           <textarea
             id="prompter-script" value={text} onChange={(e) => typed(e.target.value)} rows={12} placeholder={t.placeholder}
-            className="min-h-60 w-full resize-y rounded border border-border bg-bg p-3 text-base leading-relaxed" data-testid="script"
+            className="min-h-60 w-full resize-y rounded border border-border bg-bg p-3 text-base leading-relaxed transition-colors hover:border-border-strong focus:border-accent" data-testid="script"
           />
         </label>
         <p data-numeric className="mt-2 text-xs text-muted" aria-live="polite" data-testid="stats">
@@ -365,9 +365,9 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
         {takes.length === 0 ? (
           <p className="text-sm text-muted">{t.noTakes}</p>
         ) : (
-          <ul className="flex flex-col gap-3" data-testid="takes">
+          <ul className="divide-y divide-border" data-testid="takes">
             {(allTakes ? takes : takes.slice(0, TAKES_SHOWN)).map((tk) => (
-              <li key={tk.name} className="rounded border border-border px-3 py-2">
+              <li key={tk.name} className="py-2.5 first:pt-0 last:pb-0">
                 {/* One line where it fits: the name, where it is kept, then the actions. */}
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="min-w-48 flex-1 text-xs">
@@ -393,11 +393,11 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
 
       {/* Start, under the takes and beside each other: the two ways into the stage. */}
       <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={() => setStage({ record: false })} className="min-h-12 flex-1 rounded-lg bg-accent px-5 py-3 text-base font-semibold text-accent-on hover:bg-accent-hover" data-testid="start">
+        <button type="button" onClick={() => setStage({ record: false })} className="min-h-12 flex-1 rounded-lg bg-accent px-5 py-3 text-base font-bold text-accent-on transition-colors hover:bg-accent-hover" data-testid="start">
           {t.start}
         </button>
-        <button type="button" onClick={() => void startRecord()} disabled={asking} aria-busy={asking} className="min-h-12 flex-1 rounded-lg border border-border bg-surface px-5 py-3 text-base font-semibold hover:border-accent disabled:opacity-60" data-testid="start-record">
-          {asking ? t.cameraAsking : `● ${t.startRecord}`}
+        <button type="button" onClick={() => void startRecord()} disabled={asking} aria-busy={asking} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-base font-bold transition-colors hover:border-accent disabled:opacity-60" data-testid="start-record">
+          {asking ? t.cameraAsking : <><span className="inline-block size-2.5 rounded-full bg-err" aria-hidden="true" />{t.startRecord}</>}
         </button>
       </div>
       {cameraError && (
@@ -441,7 +441,7 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
               {t.speedTime(clock(readingSeconds(words, settings.wpm)), words)}
             </span>
 
-            <div className="mt-2 rounded border border-border p-2.5">
+            <div className="mt-3 border-t border-border pt-3">
               <span className={`${label} block`}>{t.targetLength}</span>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 <input
@@ -505,7 +505,7 @@ export default function Teleprompter({ locale = 'en' }: { locale?: Locale }) {
           <label data-no-press className="flex items-center justify-between gap-3 text-sm pointer-coarse:min-h-11">
             {t.mirrorY} <input type="checkbox" role="switch" className="switch" checked={settings.mirrorY} onChange={(e) => set('mirrorY', e.target.checked)} />
           </label>
-          <div className="mt-2 rounded border border-border p-3">
+          <div className="mt-3 border-t border-border pt-3">
             <label data-no-press className="flex items-center justify-between gap-3 text-sm font-medium pointer-coarse:min-h-11">
               {t.voice} <input type="checkbox" role="switch" className="switch" checked={settings.voice} disabled={!speechOk} onChange={(e) => set('voice', e.target.checked)} data-testid="voice" />
             </label>

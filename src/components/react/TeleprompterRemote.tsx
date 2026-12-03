@@ -66,7 +66,7 @@ export default function TeleprompterRemote({ locale = 'en' }: { locale?: Locale 
     navigator.vibrate?.(15);
   };
 
-  function join(e: React.FormEvent) {
+  function join(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const c = cleanRoomCode(draft);
     if (!isRoomCode(c)) { setBad(true); return; }
@@ -83,19 +83,19 @@ export default function TeleprompterRemote({ locale = 'en' }: { locale?: Locale 
           <input
             value={draft} onChange={(e) => setDraft(e.target.value)} autoCapitalize="characters" autoComplete="off" spellCheck={false}
             inputMode="text" maxLength={14} aria-describedby="code-help"
-            className="rounded border border-border bg-bg px-3 py-3 text-center font-mono text-2xl tracking-[0.2em]" data-testid="code"
+            className="rounded border border-border bg-bg px-3 py-3 text-center font-mono text-2xl tracking-[0.2em] transition-colors hover:border-border-strong focus:border-accent" data-testid="code"
           />
           <span id="code-help" className="text-xs text-muted">{t.codeHelp}</span>
         </label>
         {bad && <p role="alert" className="text-sm text-err">{t.badCode}</p>}
-        <button type="submit" className="min-h-12 rounded-lg bg-accent px-4 py-3 font-semibold text-accent-on hover:bg-accent-hover">{t.join}</button>
+        <button type="submit" className="min-h-12 rounded-lg bg-accent px-4 py-3 font-bold text-accent-on transition-colors hover:bg-accent-hover">{t.join}</button>
       </form>
     );
   }
 
   const connected = seen > 0 && now - seen < 12_000;
   const line = status === 'offline' ? t.offline : connected ? t.found : seen > 0 ? t.lost : t.searching;
-  const big = 'flex min-h-20 items-center justify-center rounded-xl border border-border bg-surface px-3 text-base font-medium active:bg-sunken disabled:opacity-40';
+  const big = 'flex min-h-20 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 text-base font-semibold transition-colors hover:border-accent active:bg-sunken disabled:opacity-40';
 
   return (
     <div className="flex flex-col gap-3">
@@ -135,8 +135,8 @@ export default function TeleprompterRemote({ locale = 'en' }: { locale?: Locale 
         )}
       </div>
       {state?.canRecord && (
-        <button type="button" onClick={() => cmd('record')} disabled={!connected} className={`${big} ${state.recording ? 'border-red-600 text-red-600' : ''}`}>
-          {state.recording ? `● ${t.stopRecording}` : t.record}
+        <button type="button" onClick={() => cmd('record')} disabled={!connected} className={`${big} ${state.recording ? 'border-err text-err' : ''}`}>
+          {state.recording ? <><span className="inline-block size-2.5 rounded-full bg-err" aria-hidden="true" />{t.stopRecording}</> : t.record}
         </button>
       )}
       <button type="button" onClick={() => { try { sessionStorage.removeItem(KEY); } catch { /* storage blocked */ } setCode(null); setState(null); setSeen(0); }} className="min-h-11 self-start px-1 text-sm text-muted underline">

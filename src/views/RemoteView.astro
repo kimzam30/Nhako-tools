@@ -27,8 +27,8 @@ const description = locale === 'ms'
       history.replaceState(null, '', location.pathname);
     })();
   </script>
-  <div class="mx-auto max-w-md px-4 py-8">
-    <h1 class="mb-1 text-xl font-bold tracking-tight">{t.title}</h1>
+  <div class="mx-auto max-w-md px-4 py-8" data-group="media">
+    <h1 class="mb-1 text-xl font-extrabold tracking-tight">{t.title}</h1>
     <p class="mb-5 text-sm text-muted">
       {description} <a href={back} class="underline decoration-border underline-offset-2 hover:text-accent">{locale === 'ms' ? 'Buka teleprompter' : 'Open the teleprompter'}</a>
     </p>
