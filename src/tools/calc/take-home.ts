@@ -1,11 +1,14 @@
-import { epf, eis, socso, type Contribution, type SocsoContribution } from './payroll-my';
+import { epf, epfForeign, eis, socso, socsoForeign, type Contribution, type SocsoContribution } from './payroll-my';
 import { pcb, type TaxCategory } from './pcb';
 
 export type Household = 'single' | 'spouse-no-income' | 'spouse-working' | 'single-parent';
+export type WorkerStatus = 'local' | 'foreign-resident' | 'foreign-non-resident';
 
 export interface TakeHomeInput {
   /** Monthly salary, before any deduction, in ringgit. */
   gross: number;
+  /** Citizen/PR (default), foreign tax resident (>=182 days), or foreign non-resident (<182 days). */
+  worker?: WorkerStatus;
   household: Household;
   /** Children under 18. */
   children: number;
@@ -58,24 +61,28 @@ const money = (n: number) => Math.round(n * 100) / 100;
  */
 export function takeHome(input: TakeHomeInput): TakeHome {
   const gross = Math.max(0, input.gross || 0);
-  const e = epf(gross);
-  const s = socso(gross);
-  const i = eis(gross);
-  const zakat = Math.max(0, input.zakat || 0);
+  const worker: WorkerStatus = input.worker ?? 'local';
+  const foreign = worker !== 'local';
+  const e = foreign ? epfForeign(gross) : epf(gross);
+  const s = foreign ? socsoForeign(gross) : socso(gross);
+  const i: Contribution = foreign ? { employee: 0, employer: 0 } : eis(gross);
+  const zakat = worker === 'foreign-non-resident' ? 0 : Math.max(0, input.zakat || 0);
 
   const tax = gross > 0
-    ? pcb({
-      category: CATEGORY[input.household],
-      children: qualifyingChildren(input),
-      disabledSelf: input.disabledSelf,
-      // "A further deduction" on top of spouse relief (E.14.f), so only
-      // where spouse relief itself applies.
-      disabledSpouse: input.disabledSpouse && input.household === 'spouse-no-income',
-      n: 11,
-      gross,
-      epf: e.employee,
-      zakat,
-    }).total
+    ? worker === 'foreign-non-resident'
+      ? money(gross * 0.3)
+      : pcb({
+        category: CATEGORY[input.household],
+        children: qualifyingChildren(input),
+        disabledSelf: input.disabledSelf,
+        // "A further deduction" on top of spouse relief (E.14.f), so only
+        // where spouse relief itself applies.
+        disabledSpouse: input.disabledSpouse && input.household === 'spouse-no-income',
+        n: 11,
+        gross,
+        epf: e.employee,
+        zakat,
+      }).total
     : 0;
 
   return {

@@ -10,9 +10,9 @@
 
 export const SOURCES = {
   epf: {
-    title: 'KWSP, EPF Act 1991 Third Schedule, Part A (effective October 2025 wages)',
+    title: 'KWSP, EPF Act 1991 Third Schedule, Part A & Part F (effective October 2025 wages)',
     url: 'https://www.kwsp.gov.my/en/employer/responsibilities/mandatory-contribution',
-    checked: '2026-09-18',
+    checked: '2026-12-03',
   },
   socso: {
     title: 'PERKESO, Act 4 contribution table including LINDUNG 24 Jam / SKBBK (effective 1 June 2026)',
@@ -70,6 +70,18 @@ export function epf(wage: number): Contribution {
 }
 
 /**
+ * EPF for a non-Malaysian citizen employee below 75 (Third Schedule Part F,
+ * effective October 2025 wages): 2% employee and 2% employer on direct wages
+ * above RM10, with no upper salary cap, each share rounded up to the next
+ * whole ringgit (e.g. RM1,751 × 2% = RM35.02 -> RM36 each).
+ */
+export function epfForeign(wage: number): Contribution {
+  if (!(wage > 10)) return { employee: 0, employer: 0 };
+  const each = ceilRinggit(0.02, wage);
+  return { employee: each, employer: each };
+}
+
+/**
  * SOCSO wage bands shared by Act 4 and Act 800: the upper limit of each of the
  * first 64 rows. Row 65 ("wages above RM6,000") repeats row 64.
  */
@@ -120,6 +132,22 @@ export function socso(wage: number): SocsoContribution {
     employeeInvalidity: inv / 100,
     employeeLindung24: l24 / 100,
     employee: (inv + l24) / 100,
+  };
+}
+
+/**
+ * Act 4, second category (Employment Injury Scheme only) for foreign workers:
+ * employer-only contribution (~1.25% of band midpoint, exact Cat 1 employer
+ * minus the 0.5% invalidity share, capped at RM6,000). Employee pays RM0.
+ */
+export function socsoForeign(wage: number): SocsoContribution {
+  if (!(wage > 0)) return { employee: 0, employer: 0, employeeInvalidity: 0, employeeLindung24: 0 };
+  const [er, inv] = SOCSO_ROWS_SEN[socsoBand(wage)]!;
+  return {
+    employer: (er - inv) / 100,
+    employeeInvalidity: 0,
+    employeeLindung24: 0,
+    employee: 0,
   };
 }
 

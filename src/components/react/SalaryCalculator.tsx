@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react';
-import { takeHome, type Household, type TakeHomeInput } from '../../tools/calc/take-home';
+import { takeHome, type Household, type TakeHomeInput, type WorkerStatus } from '../../tools/calc/take-home';
 import type { Locale } from '../../i18n/paths';
 import { valueBeforeHydration } from './hydration';
 
+export type PayrollFocus = 'all' | 'epf' | 'socso' | 'pcb';
+
 const TEXT = {
   en: {
+    worker: 'Worker status',
+    workers: {
+      'local': 'Citizen / PR',
+      'foreign-resident': 'Foreign (≥182d)',
+      'foreign-non-resident': 'Foreign (<182d)',
+    } as Record<WorkerStatus, string>,
+    workerHelp: {
+      'local': 'KWSP Part A (11% / 12–13%), PERKESO Cat 1, EIS 0.2%, progressive PCB.',
+      'foreign-resident': 'KWSP Part F (2% / 2%, Oct 2025), PERKESO Cat 2 employer-only, EIS exempt, progressive resident PCB.',
+      'foreign-non-resident': 'KWSP Part F (2% / 2%, Oct 2025), PERKESO Cat 2 employer-only, EIS exempt, flat 30% non-resident PCB (no reliefs).',
+    } as Record<WorkerStatus, string>,
     salary: 'Monthly salary',
     salaryHelp: 'Basic pay plus fixed allowances, before any deduction.',
     household: 'Household',
@@ -24,6 +37,9 @@ const TEXT = {
     zakat: 'Zakat deducted from salary',
     zakatHelp: 'Monthly. Zakat is subtracted from PCB, ringgit for ringgit.',
     youGet: 'Take-home pay',
+    epfTotal: 'Total monthly EPF (employee + employer)',
+    socsoTotal: 'Total monthly SOCSO + EIS',
+    pcbHeadline: 'Monthly PCB (income tax)',
     perMonth: 'a month',
     perYear: (v: string) => `${v} a year`,
     deductions: 'Your deductions',
@@ -32,8 +48,11 @@ const TEXT = {
     epf: 'EPF',
     socso: 'SOCSO',
     socsoSplit: (inv: string, l24: string) => `${inv} invalidity + ${l24} LINDUNG 24 Jam`,
+    socsoForeignNote: 'Employment Injury Scheme (employer-only)',
     eis: 'EIS',
+    exemptNote: 'Exempt for foreign workers',
     pcb: 'PCB (income tax)',
+    pcbNonResNote: 'Flat 30% non-resident rate (<182 days)',
     zakatRow: 'Zakat',
     net: 'Take-home pay',
     cost: 'Total cost to employer',
@@ -42,6 +61,17 @@ const TEXT = {
     increase: 'Increase',
   },
   ms: {
+    worker: 'Status pekerja',
+    workers: {
+      'local': 'Warganegara / PR',
+      'foreign-resident': 'Asing (≥182h)',
+      'foreign-non-resident': 'Asing (<182h)',
+    } as Record<WorkerStatus, string>,
+    workerHelp: {
+      'local': 'KWSP Bahagian A (11% / 12–13%), PERKESO Kat 1, SIP 0.2%, PCB progresif.',
+      'foreign-resident': 'KWSP Bahagian F (2% / 2%, Okt 2025), PERKESO Kat 2 majikan sahaja, dikecualikan SIP, PCB pemastautin progresif.',
+      'foreign-non-resident': 'KWSP Bahagian F (2% / 2%, Okt 2025), PERKESO Kat 2 majikan sahaja, dikecualikan SIP, PCB bukan pemastautin kadar rata 30% (tiada pelepasan).',
+    } as Record<WorkerStatus, string>,
     salary: 'Gaji bulanan',
     salaryHelp: 'Gaji pokok serta elaun tetap, sebelum sebarang potongan.',
     household: 'Isi rumah',
@@ -61,6 +91,9 @@ const TEXT = {
     zakat: 'Zakat dipotong daripada gaji',
     zakatHelp: 'Bulanan. Zakat ditolak daripada PCB, ringgit demi ringgit.',
     youGet: 'Gaji bersih',
+    epfTotal: 'Jumlah KWSP bulanan (pekerja + majikan)',
+    socsoTotal: 'Jumlah PERKESO + SIP bulanan',
+    pcbHeadline: 'PCB bulanan (cukai pendapatan)',
     perMonth: 'sebulan',
     perYear: (v: string) => `${v} setahun`,
     deductions: 'Potongan anda',
@@ -69,8 +102,11 @@ const TEXT = {
     epf: 'KWSP',
     socso: 'PERKESO',
     socsoSplit: (inv: string, l24: string) => `${inv} keilatan + ${l24} LINDUNG 24 Jam`,
+    socsoForeignNote: 'Skim Bencana Pekerjaan (majikan sahaja)',
     eis: 'SIP',
+    exemptNote: 'Dikecualikan untuk pekerja asing',
     pcb: 'PCB (cukai pendapatan)',
+    pcbNonResNote: 'Kadar rata 30% bukan pemastautin (<182 hari)',
     zakatRow: 'Zakat',
     net: 'Gaji bersih',
     cost: 'Jumlah kos majikan',
@@ -91,8 +127,9 @@ function parseMoney(raw: string): number {
 const field = 'w-full rounded border border-border bg-surface px-2.5 py-1.5 text-sm transition-colors hover:border-border-strong focus:border-accent';
 const label = 'mb-1.5 block text-2xs font-semibold uppercase tracking-wider text-muted';
 
-export default function SalaryCalculator({ locale = 'en' }: { locale?: Locale }) {
+export default function SalaryCalculator({ locale = 'en', focus = 'all' }: { locale?: Locale; focus?: PayrollFocus }) {
   const t = TEXT[locale];
+  const [worker, setWorker] = useState<WorkerStatus>('local');
   const [salary, setSalary] = useState(() => valueBeforeHydration('salary', '5,000'));
   const [household, setHousehold] = useState(() => valueBeforeHydration('household', 'single') as Household);
   const count = (id: string) => Math.max(0, Math.floor(Number(valueBeforeHydration(id, '0')) || 0));
@@ -103,20 +140,53 @@ export default function SalaryCalculator({ locale = 'en' }: { locale?: Locale })
   const [disabledSpouse, setDisabledSpouse] = useState(false);
   const [zakat, setZakat] = useState(() => valueBeforeHydration('zakat', '0'));
 
-  // A few table lookups and one formula: recomputing on every render is
-  // cheaper than any memoisation bookkeeping.
   const input: TakeHomeInput = {
-    gross: parseMoney(salary), household, children, childrenStudying, childrenDisabled,
+    gross: parseMoney(salary), worker, household, children, childrenStudying, childrenDisabled,
     disabledSelf, disabledSpouse, zakat: parseMoney(zakat),
   };
   const r = takeHome(input);
 
+  const foreign = worker !== 'local';
+  const nonResident = worker === 'foreign-non-resident';
+  const showTaxInputs = (focus === 'all' || focus === 'pcb') && !nonResident;
   const single = household === 'single';
   const summary = useSettled(t.summary(rm(r.net), rm(r.pcb)), 700);
+
+  const headlineLabel =
+    focus === 'epf' ? t.epfTotal
+    : focus === 'socso' ? t.socsoTotal
+    : focus === 'pcb' ? t.pcbHeadline
+    : t.youGet;
+  const headlineAmount =
+    focus === 'epf' ? r.epf.employee + r.epf.employer
+    : focus === 'socso' ? r.socso.employee + r.socso.employer + r.eis.employee + r.eis.employer
+    : focus === 'pcb' ? r.pcb
+    : r.net;
 
   return (
     <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4 self-start rounded-lg border border-border bg-surface p-4">
+        <div>
+          <span className={label}>{t.worker}</span>
+          <div role="radiogroup" aria-label={t.worker} className="grid grid-cols-3 gap-1 rounded-md border border-border bg-sunken p-1">
+            {(['local', 'foreign-resident', 'foreign-non-resident'] as WorkerStatus[]).map((w) => (
+              <button
+                key={w}
+                type="button"
+                role="radio"
+                aria-checked={worker === w}
+                onClick={() => setWorker(w)}
+                className={`min-h-10 rounded px-2 py-1.5 text-xs font-bold transition-colors ${
+                  worker === w ? 'bg-accent text-accent-on' : 'text-muted hover:text-text'
+                }`}
+              >
+                {t.workers[w]}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1.5 text-xs leading-snug text-muted max-sm:text-base">{t.workerHelp[worker]}</p>
+        </div>
+
         <div>
           <label htmlFor="salary" className={label}>{t.salary}</label>
           <div className="flex items-center gap-2">
@@ -128,56 +198,60 @@ export default function SalaryCalculator({ locale = 'en' }: { locale?: Locale })
               className={`${field} font-mono tabular-nums`}
             />
           </div>
-          <p id="salary-help" className="mt-1 text-xs leading-snug text-muted">{t.salaryHelp}</p>
+          <p id="salary-help" className="mt-1 text-xs leading-snug text-muted max-sm:text-base">{t.salaryHelp}</p>
         </div>
 
-        <div>
-          <label htmlFor="household" className={label}>{t.household}</label>
-          <select id="household" value={household} onChange={(e) => setHousehold(e.target.value as Household)} className={field}>
-            {(Object.keys(t.households) as Household[]).map((h) => <option key={h} value={h}>{t.households[h]}</option>)}
-          </select>
-        </div>
+        {showTaxInputs && (
+          <>
+            <div>
+              <label htmlFor="household" className={label}>{t.household}</label>
+              <select id="household" value={household} onChange={(e) => setHousehold(e.target.value as Household)} className={field}>
+                {(Object.keys(t.households) as Household[]).map((h) => <option key={h} value={h}>{t.households[h]}</option>)}
+              </select>
+            </div>
 
-        {!single && (
-          <div className="grid gap-3">
-            <Counter id="children" label={t.children} value={children} onChange={setChildren} less={t.decrease} more={t.increase} />
-            <Counter id="children-studying" label={t.childrenStudying} help={t.childrenStudyingHelp} value={childrenStudying} onChange={setChildrenStudying} less={t.decrease} more={t.increase} />
-            <Counter id="children-disabled" label={t.childrenDisabled} help={t.childrenDisabledHelp} value={childrenDisabled} onChange={setChildrenDisabled} less={t.decrease} more={t.increase} />
-          </div>
+            {!single && (
+              <div className="grid gap-3">
+                <Counter id="children" label={t.children} value={children} onChange={setChildren} less={t.decrease} more={t.increase} />
+                <Counter id="children-studying" label={t.childrenStudying} help={t.childrenStudyingHelp} value={childrenStudying} onChange={setChildrenStudying} less={t.decrease} more={t.increase} />
+                <Counter id="children-disabled" label={t.childrenDisabled} help={t.childrenDisabledHelp} value={childrenDisabled} onChange={setChildrenDisabled} less={t.decrease} more={t.increase} />
+              </div>
+            )}
+
+            <div className="grid gap-2">
+              <Check id="disabled-self" label={t.disabledSelf} checked={disabledSelf} onChange={setDisabledSelf} />
+              {household === 'spouse-no-income' && (
+                <Check id="disabled-spouse" label={t.disabledSpouse} checked={disabledSpouse} onChange={setDisabledSpouse} />
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="zakat" className={label}>{t.zakat}</label>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-sm text-muted" aria-hidden="true">RM</span>
+                <input
+                  id="zakat" type="text" inputMode="decimal" autoComplete="off"
+                  value={zakat} onChange={(e) => setZakat(e.target.value)}
+                  aria-describedby="zakat-help"
+                  className={`${field} font-mono tabular-nums`}
+                />
+              </div>
+              <p id="zakat-help" className="mt-1 text-xs leading-snug text-muted max-sm:text-base">{t.zakatHelp}</p>
+            </div>
+          </>
         )}
-
-        <div className="grid gap-2">
-          <Check id="disabled-self" label={t.disabledSelf} checked={disabledSelf} onChange={setDisabledSelf} />
-          {household === 'spouse-no-income' && (
-            <Check id="disabled-spouse" label={t.disabledSpouse} checked={disabledSpouse} onChange={setDisabledSpouse} />
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="zakat" className={label}>{t.zakat}</label>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm text-muted" aria-hidden="true">RM</span>
-            <input
-              id="zakat" type="text" inputMode="decimal" autoComplete="off"
-              value={zakat} onChange={(e) => setZakat(e.target.value)}
-              aria-describedby="zakat-help"
-              className={`${field} font-mono tabular-nums`}
-            />
-          </div>
-          <p id="zakat-help" className="mt-1 text-xs leading-snug text-muted">{t.zakatHelp}</p>
-        </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <p className="sr-only" role="status" aria-live="polite">{summary}</p>
 
         <div className="rounded-lg border border-border bg-surface p-4">
-          <p className="text-2xs font-semibold uppercase tracking-wider text-muted">{t.youGet}</p>
+          <p className="text-2xs font-semibold uppercase tracking-wider text-muted">{headlineLabel}</p>
           <p className="mt-1 flex items-baseline gap-2">
-            <span data-numeric data-testid="net-pay" className="text-3xl font-bold tracking-tight">{rm(r.net)}</span>
+            <span data-numeric data-testid={focus === 'all' ? 'net-pay' : `headline-${focus}`} className="text-3xl font-bold tracking-tight">{rm(headlineAmount)}</span>
             <span className="text-sm text-muted">{t.perMonth}</span>
           </p>
-          <p data-numeric className="mt-1 text-2xs text-muted">{t.perYear(rm(r.net * 12))}</p>
+          <p data-numeric className="mt-1 text-2xs text-muted">{t.perYear(rm(headlineAmount * 12))}</p>
         </div>
 
         <div className="rounded-lg border border-border bg-surface p-4">
@@ -185,11 +259,15 @@ export default function SalaryCalculator({ locale = 'en' }: { locale?: Locale })
           <dl className="divide-y divide-border text-sm">
             <Row label={t.gross} value={rm(r.gross)} />
             <Row label={t.epf} value={`− ${rm(r.epf.employee)}`} />
-            <Row label={t.socso} value={`− ${rm(r.socso.employee)}`} note={t.socsoSplit(rm(r.socso.employeeInvalidity), rm(r.socso.employeeLindung24))} />
-            <Row label={t.eis} value={`− ${rm(r.eis.employee)}`} />
-            <Row label={t.pcb} value={`− ${rm(r.pcb)}`} testId="pcb" />
+            <Row
+              label={t.socso}
+              value={`− ${rm(r.socso.employee)}`}
+              note={foreign ? t.socsoForeignNote : t.socsoSplit(rm(r.socso.employeeInvalidity), rm(r.socso.employeeLindung24))}
+            />
+            <Row label={t.eis} value={`− ${rm(r.eis.employee)}`} note={foreign ? t.exemptNote : undefined} />
+            <Row label={t.pcb} value={`− ${rm(r.pcb)}`} note={nonResident ? t.pcbNonResNote : undefined} testId="pcb" />
             {r.zakat > 0 && <Row label={t.zakatRow} value={`− ${rm(r.zakat)}`} />}
-            <Row label={t.net} value={rm(r.net)} strong />
+            <Row label={t.net} value={rm(r.net)} strong testId={focus === 'all' ? undefined : 'net-pay'} />
           </dl>
         </div>
 

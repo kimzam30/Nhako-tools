@@ -82,7 +82,7 @@ const jsonLd = {
       '@type': 'SoftwareApplication',
       name,
       url: abs(path),
-      applicationCategory: id === 'calc/take-home-pay' ? 'FinanceApplication' : id === 'calc/cgpa' ? 'EducationalApplication' : 'UtilitiesApplication',
+      applicationCategory: id === 'calc/cgpa' ? 'EducationalApplication' : tool.category === 'calc' ? 'FinanceApplication' : 'UtilitiesApplication',
       operatingSystem: 'Any browser',
       inLanguage: LANG[locale],
       description,
@@ -206,7 +206,10 @@ const wide = wideApp || filePane;
     {(tool.kind === 'text' || tool.kind === 'text2') && (
       <TextToolPane client:load tool={{ ...runnerTool, kind: tool.kind, generator: tool.generator }} locale={locale} />
     )}
-    {id === 'calc/take-home-pay' && <SalaryCalculator client:load locale={locale} />}
+    {id === 'calc/take-home-pay' && <SalaryCalculator client:load locale={locale} focus="all" />}
+    {id === 'calc/epf' && <SalaryCalculator client:load locale={locale} focus="epf" />}
+    {id === 'calc/socso' && <SalaryCalculator client:load locale={locale} focus="socso" />}
+    {id === 'calc/pcb' && <SalaryCalculator client:load locale={locale} focus="pcb" />}
     {id === 'calc/cgpa' && <CgpaCalculator client:load locale={locale} scale={variant?.defaults.scale as ScaleId | undefined} />}
     {id === 'image/passport-photo' && <PhotoMaker client:load locale={locale} accept={tool.accept ?? 'image/*'} />}
     {id === 'pdf/organize' && <OrganizePdf client:load locale={locale} accept={tool.accept ?? '.pdf'} />}

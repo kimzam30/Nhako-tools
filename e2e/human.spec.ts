@@ -786,4 +786,26 @@ test.describe('Calculators, by hand', () => {
     expect(grades).toContain('F');
     expect(grades).not.toContain('E');
   });
+
+  test('Malaysian payroll foreign-worker mode and EPF/SOCSO/PCB split pages compute official 2026 figures', async ({ page }) => {
+    await page.goto('/calc/take-home-pay');
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'), undefined, { timeout: 30_000 });
+    await page.getByRole('radio', { name: 'Foreign (<182d)' }).click();
+    await page.locator('#salary').fill('5000');
+    await expect(page.getByTestId('net-pay')).toHaveText('RM 3,400.00');
+    await expect(page.getByTestId('pcb')).toHaveText('− RM 1,500.00');
+
+    // Split EPF page: Part F official example RM 1,751 -> RM 36 + RM 36 = RM 72.00
+    await page.goto('/calc/epf');
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'), undefined, { timeout: 30_000 });
+    await page.getByRole('radio', { name: 'Foreign (≥182d)' }).click();
+    await page.locator('#salary').fill('1751');
+    await expect(page.getByTestId('headline-epf')).toHaveText('RM 72.00');
+
+    // Split SOCSO & PCB pages load cleanly in EN & MS
+    for (const url of ['/calc/socso', '/calc/pcb', '/ms/calc/epf', '/ms/calc/socso', '/ms/calc/pcb']) {
+      await page.goto(url);
+      await expect(page.locator('#salary')).toBeVisible();
+    }
+  });
 });

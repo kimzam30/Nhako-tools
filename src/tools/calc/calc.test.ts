@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { epf, socso, eis, socsoBand } from './payroll-my';
+import { epf, epfForeign, socso, socsoForeign, eis, socsoBand } from './payroll-my';
 import { pcb, annualTax, trunc2, roundUp5Sen } from './pcb';
 import { takeHome, qualifyingChildren } from './take-home';
 
@@ -26,6 +26,51 @@ describe('EPF, Third Schedule Part A', () => {
   it('uses the exact percentage above RM20,000, rounded up to the next ringgit', () => {
     // 11% of 25,000.50 = 2,750.055 -> 2,751; 12% = 3,000.06 -> 3,001.
     expect(epf(25000.5)).toEqual({ employee: 2751, employer: 3001 });
+  });
+});
+
+describe('Foreign worker statutory contributions (Oct 2025 Part F + PERKESO Cat 2)', () => {
+  it.each([
+    [10, 0],
+    [1751, 36],     // Official Part F example: 1,751 x 2% = 35.02 -> RM36 each
+    [5430.5, 109],  // 5,430.50 x 2% = 108.61 -> RM109 each
+    [25000, 500],   // No upper cap under Part F
+  ])('EPF Part F RM%s -> RM%s each', (wage, each) => {
+    expect(epfForeign(wage)).toEqual({ employee: each, employer: each });
+  });
+
+  it('SOCSO Cat 2 (Employment Injury) is employer-only and capped at RM6,000', () => {
+    expect(socsoForeign(1751)).toEqual({ employer: 21.9, employee: 0, employeeInvalidity: 0, employeeLindung24: 0 });
+    expect(socsoForeign(5000)).toEqual({ employer: 61.9, employee: 0, employeeInvalidity: 0, employeeLindung24: 0 });
+    expect(socsoForeign(6000)).toEqual({ employer: 74.4, employee: 0, employeeInvalidity: 0, employeeLindung24: 0 });
+    expect(socsoForeign(12000)).toEqual({ employer: 74.4, employee: 0, employeeInvalidity: 0, employeeLindung24: 0 });
+  });
+
+  it('takeHome foreign-non-resident uses flat 30% PCB, Part F EPF, Cat 2 SOCSO, and RM0 EIS', () => {
+    const r = takeHome({
+      gross: 5000, worker: 'foreign-non-resident', household: 'single',
+      children: 0, childrenStudying: 0, childrenDisabled: 0,
+      disabledSelf: false, disabledSpouse: false, zakat: 0,
+    });
+    expect(r.epf).toEqual({ employee: 100, employer: 100 });
+    expect(r.socso).toEqual({ employer: 61.9, employee: 0, employeeInvalidity: 0, employeeLindung24: 0 });
+    expect(r.eis).toEqual({ employee: 0, employer: 0 });
+    expect(r.pcb).toBe(1500);
+    expect(r.net).toBe(3400);
+    expect(r.employerCost).toBe(5161.9);
+  });
+
+  it('takeHome foreign-resident uses progressive PCB with Part F EPF and RM0 EIS', () => {
+    const r = takeHome({
+      gross: 5000, worker: 'foreign-resident', household: 'single',
+      children: 0, childrenStudying: 0, childrenDisabled: 0,
+      disabledSelf: false, disabledSpouse: false, zakat: 0,
+    });
+    expect(r.epf).toEqual({ employee: 100, employer: 100 });
+    expect(r.socso.employee).toBe(0);
+    expect(r.eis).toEqual({ employee: 0, employer: 0 });
+    expect(r.pcb).toBeGreaterThan(0);
+    expect(r.pcb).toBeLessThan(1500);
   });
 });
 

@@ -270,6 +270,19 @@ export const MARKS: Record<string, string> = {
     '<path d="M7 10.4h5.6"/><path d="M15 10.4h2"/>' +
     '<path d="M7 14.2h9.8"/>' +
     '<path d="M7 18h4"/><path d="M14.2 18h2.8"/>',
+
+  'calc/epf':
+    '<path d="M4.6 3.6h14.8v16.8H4.6z"/>' +
+    '<path d="M7.6 8.6h8.8"/><path d="M7.6 12.2h6.2"/><path d="M7.6 15.8h4.2"/>' +
+    '<path d="M15.4 14.6l1.4 1.4 2.4-2.8"/>',
+
+  'calc/socso':
+    '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/>' +
+    '<path d="M9.5 12h5"/><path d="M12 9.5v5"/>',
+
+  'calc/pcb':
+    '<path d="M4.6 2.6h14.8v18.8H4.6z"/>' +
+    '<path d="M8 15.8l8-8"/><circle cx="9.2" cy="9" r="1.4"/><circle cx="14.8" cy="14.6" r="1.4"/>',
   /* A mortarboard: the one shape every student reads as "grades". */
   'calc/cgpa':
     '<path d="M1.8 9.4L12 4.8l10.2 4.6L12 14z"/>' +
