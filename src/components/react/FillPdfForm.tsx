@@ -188,7 +188,7 @@ export default function FillPdfForm({ locale = 'en', accept }: { locale?: Locale
                 if (f.kind === 'checkbox') {
                   return (
                     <label key={f.name} htmlFor={id} className="flex items-center gap-2 text-sm pointer-coarse:min-h-11">
-                      <input id={id} type="checkbox" checked={value === true} disabled={f.readOnly} onChange={(e) => answer(f.name, e.target.checked)} className="size-4 accent-[var(--accent)]" />
+                      <input id={id} type="checkbox" checked={value === true} disabled={f.readOnly} onChange={(e) => answer(f.name, e.target.checked)} className="size-5 accent-[var(--accent)]" />
                       {text}{f.readOnly && <span className="text-2xs text-muted">({t.readOnly})</span>}
                     </label>
                   );

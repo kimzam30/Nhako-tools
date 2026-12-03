@@ -110,8 +110,8 @@ export async function chooseFiles(page: Page, paths: string[], zone?: Locator) {
 }
 
 /** Wait for the result, press Save, return what was saved. */
-export async function save(page: Page, name: RegExp | string = /^Save/, timeout = 120_000) {
-  const link = page.getByRole('link', { name }).first();
+export async function save(page: Page, name: RegExp | string = /^Save\b/, timeout = 120_000) {
+  const link = page.locator('main a[download]').filter({ hasText: name }).first();
   await expect(link).toBeVisible({ timeout });
   if (!DEVICE) {
     const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);

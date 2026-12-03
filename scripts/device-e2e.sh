@@ -20,10 +20,10 @@ curl -sf -o /dev/null "http://localhost:$PORT/" || { echo "nothing on :$PORT. Ru
 
 cdp=9231
 status=0
-while read -r serial state rest; do
-  [[ "$state" == device ]] || continue
-  model=$(adb -s "$serial" shell getprop ro.product.model | tr -d '\r')
-  name="${model}-$(adb -s "$serial" shell wm size | awk '/Physical/{print $3}' | tr -d '\r')"
+mapfile -t devices < <(adb devices | awk 'NR>1 && $2=="device" {print $1}')
+for serial in "${devices[@]}"; do
+  model=$(adb -s "$serial" shell getprop ro.product.model </dev/null | tr -d '\r')
+  name="${model}-$(adb -s "$serial" shell wm size </dev/null | awk '/Physical/{print $3}' | tr -d '\r')"
   echo "== $name ($serial)"
   # Recreate the tunnel every run: one left over from a preview server that
   # has since restarted stays listed but carries nothing, and every page load
@@ -31,13 +31,13 @@ while read -r serial state rest; do
   adb -s "$serial" reverse --remove "tcp:$PORT" 2>/dev/null || true
   adb -s "$serial" reverse "tcp:$PORT" "tcp:$PORT"
   # A sleeping screen pauses Chrome's tabs: wake it first.
-  adb -s "$serial" shell input keyevent KEYCODE_WAKEUP
+  adb -s "$serial" shell input keyevent KEYCODE_WAKEUP </dev/null
   # Chrome must be running for its DevTools socket to exist.
-  adb -s "$serial" shell am start --user 0 -a android.intent.action.VIEW -d "http://localhost:$PORT/" -p com.android.chrome >/dev/null
+  adb -s "$serial" shell am start --user 0 -a android.intent.action.VIEW -d "http://localhost:$PORT/" -p com.android.chrome </dev/null >/dev/null
   sleep 3
   adb -s "$serial" forward "tcp:$cdp" localabstract:chrome_devtools_remote
   DEVICE_CDP="http://localhost:$cdp" DEVICE_NAME="$name" E2E_PORT=$PORT \
     npx playwright test "${SPECS[@]}" --project=device --workers=1 --reporter=line || status=1
   cdp=$((cdp + 1))
-done < <(adb devices | tail -n +2)
+done
 exit $status

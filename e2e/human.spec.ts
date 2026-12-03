@@ -168,7 +168,11 @@ test.describe('PDF tools, by hand, on real PDFs', () => {
     await page.getByLabel('Address').fill('No 12 Jalan Ampang\nKuala Lumpur');
     await page.getByLabel('Address').blur();
     await page.getByLabel('State').selectOption('Selangor');
-    await page.getByLabel('Agree').check();
+    await expect(async () => {
+      const box = page.getByLabel('Agree');
+      if (!(await box.isChecked())) await page.locator('label', { hasText: 'Agree' }).click();
+      await expect(box).toBeChecked({ timeout: 1_500 });
+    }).toPass({ timeout: 10_000 });
     await page.getByLabel('Status').selectOption('Married');
 
     await page.getByRole('button', { name: 'Fill and save PDF' }).click();
@@ -655,7 +659,8 @@ test.describe('Media tools, by hand, on a real clip and real speech', () => {
       await openFromHome(page, 'Trim video');
       await page.getByLabel('Start').fill(c.start);
       await page.getByLabel('End').fill(c.end);
-      if (c.mute) await page.getByLabel('Remove sound').check();
+      await page.getByLabel('End').blur();
+      if (c.mute) await page.getByLabel('Remove sound').check({ force: Boolean(DEVICE) });
       await chooseFiles(page, [real('clip-with-sound.mp4')]);
       await expect(page.getByText(c.summary)).toBeVisible({ timeout: 200_000 });
       const out = await save(page, /^Save/, 30_000);
