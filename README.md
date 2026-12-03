@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <b>50+ free tools for PDFs, images, media, calculators and code, that run on your device.</b><br>
+  <b>58 free tools for PDFs, images, media, calculators and code, that run on your device.</b><br>
   Nothing uploads. Nothing waits. No account, no daily limit, no watermark.
 </p>
 
@@ -18,7 +18,7 @@
   &nbsp;|&nbsp;
   <a href="launch/nhako-tools-film.mp4">Launch film</a>
   &nbsp;|&nbsp;
-  <a href="docs/pwa-and-android.md">PWA and Android plan</a>
+  <a href="https://tools.nhako.com/terms">Terms &amp; Licences</a>
   &nbsp;|&nbsp;
   <a href="https://tools.nhako.com/feedback">Feedback</a>
 </p>
@@ -61,9 +61,9 @@ floating tab bar, a More sheet, and a back link instead of breadcrumbs.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/phone-home.png" width="200" alt="Home: search 50 tools, popular with students"><br><sub>Home</sub></td>
-    <td align="center"><img src="docs/images/phone-image-compress-done.png" width="200" alt="Compress image finished: under 500 KB, 432 KB"><br><sub>A 5.5 MB photo to 432 KB</sub></td>
-    <td align="center"><img src="docs/images/phone-salary.png" width="200" alt="Salary calculator: RM 4,706.00 take-home pay"><br><sub>Malaysian take-home pay</sub></td>
+    <td align="center"><img src="docs/images/phone-home.png" width="200" alt="Home: search 58 tools, category tiles, popular with students"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/images/phone-image-compress-done.png" width="200" alt="Compress image finished under 500 KB"><br><sub>Compress under 500 KB</sub></td>
+    <td align="center"><img src="docs/images/phone-salary.png" width="200" alt="Malaysia salary calculator with local and foreign worker modes"><br><sub>Malaysian take-home pay</sub></td>
     <td align="center"><img src="docs/images/phone-home-dark.png" width="200" alt="Home in dark mode"><br><sub>Dark mode</sub></td>
   </tr>
 </table>
@@ -126,6 +126,7 @@ your file never appears in it.
 | [Grayscale PDF](https://tools.nhako.com/pdf/grayscale) | Black and white for cheaper printing, at 150 or 300 dpi, chosen pages only |
 | [Repair PDF](https://tools.nhako.com/pdf/repair) | Rebuilds a broken cross-reference with qpdf, falls back to an object-by-object rebuild, and checks the result opens |
 | [Fill PDF form](https://tools.nhako.com/pdf/fill-form) | Fill AcroForm fields in page order on phone or desktop, with optional answer locking (flatten) |
+| [Add text to PDF](https://tools.nhako.com/pdf/add-text) | Click or tap anywhere on a flat or scanned PDF to type, drag, pick font size and ink colour, and save |
 
 ### Media `/media/*`
 
@@ -133,6 +134,8 @@ your file never appears in it.
 |---|---|
 | [Compress video](https://tools.nhako.com/media/compress-video) | Encode to a target file size via ffmpeg.wasm |
 | [Extract audio](https://tools.nhako.com/media/extract-audio) | Pull the audio track out as MP3 |
+| [Trim video](https://tools.nhako.com/media/trim-video) | Cut a clip out of a video, or remove its sound |
+| [Video to GIF](https://tools.nhako.com/media/video-to-gif) | Turn a few seconds of video into a looping GIF |
 | [Audio to text](https://tools.nhako.com/media/transcribe) | Whisper on your device, in English, Malay or other languages |
 | [Teleprompter](https://tools.nhako.com/media/teleprompter) | Tablet-first prompter: words-per-minute speed, `[PAUSE]` cues, sections, mirror, pedal and page-turner keys, a phone remote, opt-in voice-follow, and camera + mic recording saved on the device |
 
@@ -156,7 +159,10 @@ your file never appears in it.
 
 | Tool | What it does |
 |---|---|
-| [Salary (Malaysia)](https://tools.nhako.com/calc/take-home-pay) | Take-home pay after EPF, SOCSO (with LINDUNG 24 Jam), EIS and PCB, from the official 2026 tables |
+| [Salary (Malaysia)](https://tools.nhako.com/calc/take-home-pay) | Take-home pay after EPF, SOCSO (with LINDUNG 24 Jam), EIS and PCB, from the official 2026 tables (Citizen/PR, Foreign resident >=182d, Foreign non-resident <182d) |
+| [EPF / KWSP](https://tools.nhako.com/calc/epf) | Employee and employer KWSP contributions (11%/12–13% local, 2%/2% Part F foreign worker) |
+| [SOCSO & EIS](https://tools.nhako.com/calc/socso) | PERKESO Act 4 (LINDUNG 24 Jam), foreign worker Category 2 employer-only, and EIS |
+| [PCB / Income tax](https://tools.nhako.com/calc/pcb) | LHDN monthly tax deduction for tax residents and 30% flat non-residents |
 | [CGPA calculator](https://tools.nhako.com/calc/cgpa) | Semester GPA, CGPA and the GPA needed for a target, on Universiti Malaya's published 4.00 scale, editable per university, with a [UKM preset](https://tools.nhako.com/calc/cgpa/ukm) on UKM's official grade table |
 
 ### Developer `/dev/*`
@@ -205,7 +211,7 @@ are in **[docs/pwa-and-android.md](docs/pwa-and-android.md)**.
 
 ## Launch film and posters
 
-<a href="launch/nhako-tools-film.mp4"><img src="launch/posters/hero.png" width="100%" alt="The hero poster: Built for the big screen. 50 free tools for your laptop and tablet. A laptop shows the Nhako Tools home page, a tablet beside it runs the teleprompter, and pixel butterflies fly around them."></a>
+<a href="launch/nhako-tools-film.mp4"><img src="launch/posters/hero.png" width="100%" alt="The hero poster: Built for the big screen. 58 free tools for your laptop and tablet. A laptop shows the Nhako Tools home page, a tablet beside it runs the teleprompter, and pixel butterflies fly around them."></a>
 
 **[launch/nhako-tools-film.mp4](launch/nhako-tools-film.mp4)**: 60 seconds,
 widescreen 1920 x 1080, for YouTube, X, LinkedIn and a slide.

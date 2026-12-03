@@ -15,7 +15,7 @@ const size = POSTERS[name];
 document.documentElement.style.width = document.body.style.width = `${size.w}px`;
 document.documentElement.style.height = document.body.style.height = `${size.h}px`;
 
-const FOOT = { text: 'tools.nhako.com', small: 'Free. No account. 50 tools.' };
+const FOOT = { text: 'tools.nhako.com', small: 'Free. No account. 58 tools.' };
 
 /**
  * x, y: a device's centre. s: its scale. scroll: points the teleprompter's
@@ -23,7 +23,7 @@ const FOOT = { text: 'tools.nhako.com', small: 'Free. No account. 50 tools.' };
  */
 const LAYOUTS = {
   hero: {
-    copy: { top: 64, eyebrow: ['Nhako Tools', 32], head: ['Built for the big screen.', 104], sub: ['50 free tools for your laptop and tablet. Nothing uploads.', 36] },
+    copy: { top: 64, eyebrow: ['Nhako Tools', 32], head: ['Built for the big screen.', 104], sub: ['58 free tools for your laptop and tablet. Nothing uploads.', 36] },
     devices: [
       { kind: 'laptop', shot: 'laptop-home', x: 830, y: 720, s: 1.02 },
       { kind: 'tablet', shot: 'stage', x: 1490, y: 800, s: 0.64, scroll: 70 },
@@ -55,7 +55,7 @@ const LAYOUTS = {
     flies: [[40, 80, 4, 1, 140], [1010, 470, 3.5, 3, 60], [110, 1040, 5, 0, 110], [250, 1180, 3, 2, 70], [1045, 1240, 3, 1, 20]],
   },
   story: {
-    copy: { top: 170, eyebrow: ['Nhako Tools', 38], head: ['Built for the big screen.', 104], sub: ['50 free tools for your laptop and tablet. Nothing uploads.', 38], width: 900 },
+    copy: { top: 170, eyebrow: ['Nhako Tools', 38], head: ['Built for the big screen.', 104], sub: ['58 free tools for your laptop and tablet. Nothing uploads.', 38], width: 900 },
     devices: [
       { kind: 'laptop', shot: 'laptop-home', x: 540, y: 890, s: 0.86 },
       { kind: 'tablet', shot: 'stage', x: 610, y: 1390, s: 0.86, scroll: 70 },
@@ -100,7 +100,7 @@ if (L.banner) {
     <div class="head abs" style="left:220px;top:104px;font-size:82px;white-space:nowrap">Nhako Tools</div>
     <div class="url abs" style="left:224px;top:190px;font-size:24px;font-weight:500;color:var(--ink-2)"><b>tools</b>.nhako.com</div>
     <div class="abs" style="left:72px;top:262px;font-size:42px;font-weight:600;letter-spacing:-0.025em">Built for the big screen.</div>
-    <div class="sub abs" style="left:72px;top:320px;width:560px;font-size:24px;font-weight:400">50 free tools that run on your laptop and tablet. No upload, no account, no daily limit.</div>
+    <div class="sub abs" style="left:72px;top:320px;width:560px;font-size:24px;font-weight:400">58 free tools that run on your laptop and tablet. No upload, no account, no daily limit.</div>
     <div class="chips abs" style="left:72px;top:420px;font-size:19px"><div class="chip">PDF</div><div class="chip">Image</div><div class="chip">Media</div><div class="chip">Calculators</div><div class="chip">Malaysia</div></div>`);
 }
 

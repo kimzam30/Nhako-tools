@@ -16,7 +16,7 @@ Malaysians first, world-ready (owner decision, 2026-11-22).
 
 ## Product Purpose
 
-50 free tools for PDFs, images, media, calculators and code. Today every tool runs in the browser on the person's own device, with no upload step, so there is no queue, no size cap set by a server, and no account. Success is a person finishing their job in a few taps, trusting the result, and coming back or installing the app.
+58 free tools for PDFs, images, media, calculators and code. Today every tool runs in the browser on the person's own device, with no upload step, so there is no queue, no size cap set by a server, and no account. Success is a person finishing their job in a few taps, trusting the result, and coming back or installing the app.
 
 ## Positioning
 
@@ -33,7 +33,7 @@ On-device processing is how the tools work today and the reason they are fast an
 
 ## Capabilities and Constraints
 
-- 49 registered tools across PDF, Image, Media, Calculators and Developer, plus size-preset pages; full English at `/` and Malay at `/ms`.
+- 58 registered tools across PDF, Image, Media, Calculators and Developer, plus size-preset pages; full English at `/` and Malay at `/ms`.
 - Astro 5 static site + Preact islands on Vercel; cross-origin isolated (COOP/COEP) for the wasm engines; no backend processing. Supabase is used only for the teleprompter remote relay and feedback.
 - Favourites, command palette search (EN/MS synonyms), light/dark themes, reduced-motion support.
 - Some engines are desktop-class (LibreOffice ~77 MB, needs ~1 GB RAM); phones get honest limits.
