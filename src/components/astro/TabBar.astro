@@ -33,7 +33,7 @@ const under = (segment: string) => path === `/${segment}` || path.startsWith(`/$
 // Tool categories light up the Tools tab; site pages light up More.
 const toolSections = ['pdf', 'image', 'media', 'dev', 'calc'];
 const inTools = toolSections.some(under);
-const moreSections = ['feedback', 'about', 'privacy'];
+const moreSections = ['feedback', 'about', 'privacy', 'terms'];
 const inMore = moreSections.some(under);
 
 // 24-unit glyphs in the marks' drawing language: 1.5 stroke, butt caps,
@@ -71,6 +71,8 @@ const site = [
     icon: '<path d="M12 3a9 9 0 110 18 9 9 0 010-18z"/><path d="M12 10.5V17M12 7v1.6"/>' },
   { href: href('/privacy'), label: t.privacy, current: under('privacy'),
     icon: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/>' },
+  { href: href('/terms'), label: t.terms, current: under('terms'),
+    icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h4"/>' },
 ];
 const chevron = '<path d="M9 5l7 7-7 7"/>';
 ---

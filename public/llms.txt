@@ -1,0 +1,43 @@
+# Nhako Tools
+
+> 58 free, private, on-device PDF, image, media, Malaysian calculator, and developer tools that run 100% in your browser. Zero uploads, zero file size limits, zero accounts, zero ads. Bilingual English and Bahasa Melayu (`/ms/`).
+
+- Website: https://tools.nhako.com
+- Bahasa Melayu: https://tools.nhako.com/ms/
+- Source (MIT): https://github.com/kimzam30/Nhako-tools
+- Privacy: https://tools.nhako.com/privacy
+- Terms & Licenses: https://tools.nhako.com/terms
+
+## Why Nhako Tools
+- **100% client-side processing**: Files never leave the user's device. PDF, image, OCR, Office conversion, and video tools run locally via WebAssembly and browser APIs.
+- **Built for Malaysia & students**: Official 2025/2026 Malaysian payroll calculators (EPF/KWSP including Part F 2% foreign-worker rate, SOCSO/PERKESO Act 4 & LINDUNG 24 Jam, EIS, PCB/LHDN resident & 30% non-resident), Malaysian university CGPA calculators, SPA MyResume presets, and Malaysia passport photo maker (35x50 mm).
+- **Free forever**: No paywalls, no watermarks, no daily caps, no sign-up.
+
+## Malaysian Calculators & Presets
+- [Malaysia Hub](https://tools.nhako.com/malaysia): All Malaysian payroll, passport, SPA MyResume, and university tools.
+- [Malaysia Take-Home Pay Calculator](https://tools.nhako.com/calc/take-home-pay): Net salary after EPF, SOCSO, EIS, and PCB (Citizen/PR, Foreign resident >=182d, Foreign non-resident <182d).
+- [EPF / KWSP Calculator](https://tools.nhako.com/calc/epf): Employee and employer KWSP rates (11%/12-13% local, 2%/2% Part F foreign).
+- [SOCSO & EIS Calculator](https://tools.nhako.com/calc/socso): PERKESO Act 4 (LINDUNG 24 Jam), foreign worker Category 2 employer-only, and EIS.
+- [PCB / Income Tax Calculator](https://tools.nhako.com/calc/pcb): LHDN monthly tax deduction for residents and 30% non-residents.
+- [CGPA Calculator](https://tools.nhako.com/calc/cgpa): Semester GPA, CGPA, and Malaysian university scales (including UKM).
+- [Passport Photo Maker](https://tools.nhako.com/image/passport-photo): 35x50 mm Malaysia passport photo with white background and print sheet.
+
+## PDF Tools (27)
+- [PDF Hub](https://tools.nhako.com/pdf)
+- [Merge PDF](https://tools.nhako.com/pdf/merge), [Split PDF](https://tools.nhako.com/pdf/split), [Organize PDF](https://tools.nhako.com/pdf/organize), [Rotate PDF](https://tools.nhako.com/pdf/rotate), [Crop PDF](https://tools.nhako.com/pdf/crop), [Remove pages](https://tools.nhako.com/pdf/remove-pages), [Extract pages](https://tools.nhako.com/pdf/extract-pages)
+- [Compress PDF](https://tools.nhako.com/pdf/compress) (with exact target-size presets: 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB)
+- [Fill PDF form](https://tools.nhako.com/pdf/fill-form), [Add text to PDF](https://tools.nhako.com/pdf/add-text), [Sign PDF](https://tools.nhako.com/pdf/sign), [Watermark PDF](https://tools.nhako.com/pdf/watermark), [Add page numbers](https://tools.nhako.com/pdf/page-numbers)
+- [JPG to PDF](https://tools.nhako.com/pdf/jpg-to-pdf), [PDF to JPG](https://tools.nhako.com/pdf/to-image), [Office to PDF](https://tools.nhako.com/pdf/office-to-pdf), [PDF to Word](https://tools.nhako.com/pdf/to-word), [PDF to PowerPoint](https://tools.nhako.com/pdf/to-powerpoint), [PDF to text](https://tools.nhako.com/pdf/to-text), [OCR PDF](https://tools.nhako.com/pdf/ocr), [Scan to PDF](https://tools.nhako.com/pdf/scan)
+- [Protect PDF](https://tools.nhako.com/pdf/protect), [Unlock PDF](https://tools.nhako.com/pdf/unlock), [Redact PDF](https://tools.nhako.com/pdf/redact), [Grayscale PDF](https://tools.nhako.com/pdf/grayscale), [N-up PDF](https://tools.nhako.com/pdf/n-up), [Repair PDF](https://tools.nhako.com/pdf/repair)
+
+## Image Tools (11)
+- [Image Hub](https://tools.nhako.com/image)
+- [Compress image](https://tools.nhako.com/image/compress) (exact KB targets + SPA MyResume), [Convert image](https://tools.nhako.com/image/convert), [HEIC to JPG](https://tools.nhako.com/image/heic-to-jpg), [Resize image](https://tools.nhako.com/image/resize), [Crop image](https://tools.nhako.com/image/crop), [Rotate image](https://tools.nhako.com/image/rotate), [Watermark image](https://tools.nhako.com/image/watermark), [Remove background](https://tools.nhako.com/image/remove-background), [Remove photo metadata](https://tools.nhako.com/image/remove-metadata), [Image to text (OCR)](https://tools.nhako.com/image/ocr), [Passport photo maker](https://tools.nhako.com/image/passport-photo)
+
+## Media Tools (6)
+- [Media Hub](https://tools.nhako.com/media)
+- [Teleprompter](https://tools.nhako.com/media/teleprompter) (camera recording, voice-follow, phone remote), [Compress video](https://tools.nhako.com/media/compress-video), [Extract audio](https://tools.nhako.com/media/extract-audio), [Trim video](https://tools.nhako.com/media/trim-video), [Video to GIF](https://tools.nhako.com/media/video-to-gif), [Audio to text](https://tools.nhako.com/media/transcribe)
+
+## Developer Tools (9)
+- [Developer Hub](https://tools.nhako.com/dev)
+- [JSON formatter](https://tools.nhako.com/dev/json), [Word counter](https://tools.nhako.com/dev/word-count), [Text diff](https://tools.nhako.com/dev/diff), [JWT decoder](https://tools.nhako.com/dev/jwt), [Base64 converter](https://tools.nhako.com/dev/base64), [Hash generator](https://tools.nhako.com/dev/hash), [UUID generator](https://tools.nhako.com/dev/uuid), [QR code generator](https://tools.nhako.com/dev/qr), [CSS shadow generator](https://tools.nhako.com/dev/css-shadow)

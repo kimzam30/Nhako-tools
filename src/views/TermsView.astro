@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, ui, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui(locale);
+const link = 'text-accent underline underline-offset-2';
+const h2 = 'mb-2 text-sm font-semibold text-text';
+---
+<BaseLayout
+  title={t.terms}
+  description={locale === 'ms'
+    ? 'Terma penggunaan Nhako Tools, penafian kalkulator gaji Malaysia (KWSP, PERKESO, SIP, PCB) dan lesen perisian sumber terbuka.'
+    : 'Terms of use for Nhako Tools, Malaysian statutory calculator disclaimers (EPF, SOCSO, EIS, PCB) and open-source software licenses.'}
+  path="/terms"
+  locale={locale}
+>
+  <div class="mx-auto max-w-2xl px-4 pb-12 pt-5 sm:px-6 sm:pt-12">
+    <h1 class="text-2xl font-extrabold tracking-tight">{locale === 'ms' ? 'Terma penggunaan' : 'Terms of use'}</h1>
+
+    {locale === 'ms' ? (
+      <div class="mt-7 space-y-7 text-sm leading-relaxed text-muted">
+        <p class="text-base text-text">
+          Nhako Tools adalah percuma, sumber terbuka di bawah Lesen MIT, dan berjalan sepenuhnya
+          dalam pelayar anda tanpa akaun. Dengan menggunakan laman ini, anda bersetuju dengan
+          syarat ringkas di bawah.
+        </p>
+
+        <section>
+          <h2 class={h2}>Disediakan "seadanya"</h2>
+          <p>
+            Semua alat disediakan sebagaimana adanya, tanpa sebarang jaminan nyata atau tersirat.
+            Kerana fail diproses terus pada peranti anda, anda bertanggungjawab menyemak hasil
+            sebelum mencetak, berkongsi atau menyerahkannya kepada mana-mana portal rasmi.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Penafian kalkulator Malaysia (KWSP, PERKESO, SIP, PCB &amp; PNGK)</h2>
+          <p>
+            Kalkulator gaji bersih, KWSP, PERKESO, SIP, PCB dan PNGK dibina menggunakan jadual
+            rasmi yang diterbitkan oleh LHDN, KWSP, PERKESO dan institusi pengajian tinggi pada
+            tarikh semakan yang dipaparkan pada halaman alat. Hasilnya ialah anggaran untuk
+            rujukan sahaja dan bukan nasihat cukai, undang-undang atau penggajian rasmi. Sentiasa
+            sahkan potongan muktamad dengan sistem gaji majikan atau portal rasmi LHDN, KWSP dan
+            PERKESO.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Dokumen PDF, tandatangan dan privasi</h2>
+          <p>
+            Tandatangan dalam Tandatangan PDF ialah tandatangan visual, bukan tandatangan digital
+            berasaskan sijil. Memotong jidar (Potong PDF) hanya menyembunyikan kawasan luar,
+            bukan memadam data. Untuk maklumat sulit, gunakan Hitamkan PDF dan semak fail hasil
+            sebelum dikongsi. Lihat <a class={link} href={localePath(locale, '/privacy')}>halaman Privasi</a> untuk
+            butiran penuh tentang apa yang kekal pada peranti anda.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Lesen sumber terbuka pihak ketiga</h2>
+          <p>Nhako Tools dibina di atas perisian sumber terbuka berikut:</p>
+          <ul class="mt-3 space-y-1.5">
+            <li><strong class="font-semibold text-text">Astro &amp; Preact</strong>: Lesen MIT.</li>
+            <li><strong class="font-semibold text-text">pdf-lib &amp; JSZip</strong>: Lesen MIT.</li>
+            <li><strong class="font-semibold text-text">PDF.js, qpdf &amp; Tesseract.js</strong>: Lesen Apache 2.0.</li>
+            <li><strong class="font-semibold text-text">LibreOffice (WebAssembly)</strong>: Lesen MPL 2.0.</li>
+            <li><strong class="font-semibold text-text">FFmpeg (WebAssembly) &amp; libheif</strong>: Lesen LGPL / MIT.</li>
+            <li><strong class="font-semibold text-text">ONNX Runtime Web &amp; Transformers.js</strong>: Lesen MIT / Apache 2.0.</li>
+          </ul>
+        </section>
+      </div>
+    ) : (
+      <div class="mt-7 space-y-7 text-sm leading-relaxed text-muted">
+        <p class="text-base text-text">
+          Nhako Tools is free, open source under the MIT License, and runs directly in your
+          browser with no account. By using this site, you agree to the plain terms below.
+        </p>
+
+        <section>
+          <h2 class={h2}>Provided "as is"</h2>
+          <p>
+            Every tool is provided as is, without warranty of any kind. Because all files are
+            processed locally on your own device, you are responsible for checking output files
+            before printing, sending, or uploading them to any official portal.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Malaysian statutory calculators disclaimer (EPF, SOCSO, EIS, PCB &amp; CGPA)</h2>
+          <p>
+            The Malaysian take-home pay, EPF (KWSP), SOCSO (PERKESO), EIS, PCB (LHDN), and CGPA
+            calculators are implemented from published statutory schedules and university grading
+            scales as of the checked date shown on each page. Results are estimates for guidance
+            only and do not constitute formal tax, legal, or payroll advice. Always confirm final
+            figures with your employer's payroll system or the official LHDN, KWSP, and PERKESO
+            portals.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>PDF signing, cropping, and redaction</h2>
+          <p>
+            Signatures placed with Sign PDF are visual marks, not certificate-based digital
+            signatures. Cropping a PDF hides outer margins without erasing underlying objects.
+            For sensitive documents, use Redact PDF and inspect the saved file before sharing.
+            See the <a class={link} href={localePath(locale, '/privacy')}>Privacy page</a> for full
+            details on how files stay on your device.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Third-party open-source licenses</h2>
+          <p>Nhako Tools is built on these open-source projects:</p>
+          <ul class="mt-3 space-y-1.5">
+            <li><strong class="font-semibold text-text">Astro &amp; Preact</strong>: MIT License.</li>
+            <li><strong class="font-semibold text-text">pdf-lib &amp; JSZip</strong>: MIT License.</li>
+            <li><strong class="font-semibold text-text">PDF.js, qpdf &amp; Tesseract.js</strong>: Apache 2.0 License.</li>
+            <li><strong class="font-semibold text-text">LibreOffice (WebAssembly)</strong>: MPL 2.0 License.</li>
+            <li><strong class="font-semibold text-text">FFmpeg (WebAssembly) &amp; libheif</strong>: LGPL / MIT License.</li>
+            <li><strong class="font-semibold text-text">ONNX Runtime Web &amp; Transformers.js</strong>: MIT / Apache 2.0 License.</li>
+          </ul>
+        </section>
+      </div>
+    )}
+  </div>
+</BaseLayout>

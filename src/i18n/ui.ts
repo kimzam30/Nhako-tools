@@ -27,6 +27,7 @@ const en = {
   footerLine: 'Every tool runs in your browser. Nothing is uploaded.',
   about: 'About',
   privacy: 'Privacy',
+  terms: 'Terms',
   source: 'Source',
 
   heroTitle: (n: number) => `${n} tools that run in your browser.`,
@@ -166,6 +167,7 @@ const ms: UiStrings = {
   footerLine: 'Setiap alat berjalan dalam pelayar anda. Tiada apa-apa dimuat naik.',
   about: 'Perihal',
   privacy: 'Privasi',
+  terms: 'Terma',
   source: 'Kod sumber',
 
   heroTitle: (n) => `${n} alat yang berjalan dalam pelayar anda.`,

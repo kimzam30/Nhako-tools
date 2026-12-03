@@ -148,6 +148,7 @@
   "/ms/pdf/unlock": {"hash":"476a066d4f322644","lastmod":"2026-09-24"},
   "/ms/pdf/watermark": {"hash":"228b19003670085e","lastmod":"2026-09-24"},
   "/ms/privacy": {"hash":"396e1b143510da12","lastmod":"2026-12-01"},
+  "/ms/terms": {"hash":"900ba8211acf558a","lastmod":"2026-12-03"},
   "/pdf": {"hash":"80d6832737612d27","lastmod":"2026-12-03"},
   "/pdf/add-text": {"hash":"9bb81e5fdba8312f","lastmod":"2026-12-03"},
   "/pdf/compress": {"hash":"6ccceb65880c0b09","lastmod":"2026-11-22"},
@@ -186,6 +187,7 @@
   "/pdf/to-word": {"hash":"2aa3572f512865e1","lastmod":"2026-09-25"},
   "/pdf/unlock": {"hash":"7b0b9a4bbe43aae7","lastmod":"2026-09-24"},
   "/pdf/watermark": {"hash":"7a2e0cc996ca1630","lastmod":"2026-09-24"},
-  "/privacy": {"hash":"5a91abf1947df3d0","lastmod":"2026-12-01"}
+  "/privacy": {"hash":"5a91abf1947df3d0","lastmod":"2026-12-01"},
+  "/terms": {"hash":"6013fc821e17e01e","lastmod":"2026-12-03"}
  }
 }
