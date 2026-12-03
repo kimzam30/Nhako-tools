@@ -203,6 +203,50 @@ test.describe('PDF tools, by hand, on real PDFs', () => {
     await expect(page.locator('[data-status="error"]')).toContainText('PDF ini tiada medan boleh diisi', { timeout: 20_000 });
   });
 
+  test('add text anywhere on a 2-page PDF: stamped onto both pages and saved', async ({ page, shot }, info) => {
+    await openFromHome(page, 'Add text to PDF');
+    await chooseFiles(page, [fixture('two-pages.pdf')]);
+
+    const stage = page.locator('[data-add-text-stage]');
+    await expect(stage).toBeVisible({ timeout: 20_000 });
+
+    // Place text on page 1
+    await expect(stage.locator('img')).toHaveJSProperty('complete', true);
+    const textInput = page.getByLabel('Text', { exact: true });
+    await expect(async () => {
+      if (!(await textInput.isVisible())) await stage.click({ position: { x: 80, y: 120 } });
+      await expect(textInput).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 15_000 });
+    await textInput.fill('Siti binti Ahmad');
+    await textInput.blur();
+    const doneBtn = page.getByRole('button', { name: 'Done', exact: true });
+    if (await doneBtn.isVisible()) await doneBtn.click();
+
+    // Go to page 2 and place a second text box in blue
+    const nextBtn = page.getByRole('button', { name: 'Next page' });
+    await nextBtn.scrollIntoViewIfNeeded();
+    await nextBtn.click();
+    await expect(page.getByText('Page 2 of 2')).toBeVisible({ timeout: 10_000 });
+    await expect(stage.locator('img')).toHaveJSProperty('complete', true);
+    await expect(async () => {
+      if (!(await textInput.isVisible())) await stage.click({ position: { x: 80, y: 140 } });
+      await expect(textInput).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 15_000 });
+    await textInput.fill('APPROVED 2026');
+    await textInput.blur();
+    await page.getByRole('radio', { name: 'blue' }).click();
+    if (await doneBtn.isVisible()) await doneBtn.click();
+
+    await page.getByRole('button', { name: 'Save PDF with text' }).click();
+    const out = await save(page);
+    await shot('add-text');
+    await keep(info, out);
+
+    expect(await pages(out.bytes)).toBe(2);
+    expect(await pdfText(out.bytes, 1)).toContain('Siti binti Ahmad');
+    expect(await pdfText(out.bytes, 2)).toContain('APPROVED 2026');
+  });
+
   test('redact explains itself: nothing matched, and a scan with no text', async ({ page }) => {
     await page.goto('/pdf/redact');
     await page.getByLabel('Words to black out').fill('Siti binti Ahmad');

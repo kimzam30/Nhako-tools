@@ -11,6 +11,7 @@ import SplitPdf from '../components/react/SplitPdf';
 import JpgToPdf from '../components/react/JpgToPdf';
 import SignPdf from '../components/react/SignPdf';
 import FillPdfForm from '../components/react/FillPdfForm';
+import AddTextPdf from '../components/react/AddTextPdf';
 import CropImage from '../components/react/CropImage';
 import Teleprompter from '../components/react/Teleprompter';
 import ScanToPdf from '../components/react/ScanToPdf';
@@ -142,7 +143,7 @@ const filePane = tool.kind === 'file';
    at a glance, and the teleprompter's script and settings stop fitting side
    by side. Their prose is capped below, because 6xl is far past a comfortable
    line length. */
-const wideApp = isApp && ['media/teleprompter', 'pdf/merge', 'pdf/split', 'pdf/jpg-to-pdf', 'pdf/organize', 'calc/cgpa'].includes(id);
+const wideApp = isApp && ['media/teleprompter', 'pdf/merge', 'pdf/split', 'pdf/jpg-to-pdf', 'pdf/organize', 'pdf/add-text', 'calc/cgpa'].includes(id);
 /** Full-width shell with the prose capped and placed underneath. */
 const wide = wideApp || filePane;
 ---
@@ -218,6 +219,7 @@ const wide = wideApp || filePane;
     {id === 'pdf/jpg-to-pdf' && <JpgToPdf client:load locale={locale} accept={tool.accept ?? 'image/*'} options={tool.options ?? []} />}
     {id === 'pdf/sign' && <SignPdf client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
     {id === 'pdf/fill-form' && <FillPdfForm client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
+    {id === 'pdf/add-text' && <AddTextPdf client:load locale={locale} accept={tool.accept ?? '.pdf'} />}
     {id === 'image/crop' && <CropImage client:load locale={locale} accept={tool.accept ?? 'image/*'} />}
     {id === 'media/teleprompter' && <Teleprompter client:load locale={locale} />}
     {id === 'pdf/scan' && <ScanToPdf client:load locale={locale} />}

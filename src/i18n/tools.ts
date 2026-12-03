@@ -231,7 +231,16 @@ export const MS: Record<string, ToolText> = {
     description: 'Isi borang PDF dalam pelayar anda: setiap medan disenaraikan mengikut halaman, mudah di telefon, jawapan boleh dikunci sebelum dihantar. Percuma, tiada muat naik.',
     keywords: ['isi borang pdf', 'isi pdf', 'borang pdf', 'pdf boleh diisi', 'taip dalam pdf'],
     about: 'Lepaskan PDF yang ada medan boleh diisi dan setiap medan muncul di sini sebagai input biasa mengikut susunan halaman: kotak teks, kotak tanda, senarai dan pilihan. Taip jawapan anda, pilih sama ada untuk mengunci jawapan ke dalam halaman, dan simpan. Mengunci (meratakan) menjadikan jawapan dicetak dan dipaparkan sama dalam setiap pembaca dan tidak boleh diubah, sesuai untuk borang yang akan dihantar. Semuanya berlaku dalam pelayar anda, jadi borang dan jawapan anda tidak pernah meninggalkan peranti anda.',
-    limits: ['Hanya medan borang sebenar boleh diisi. Borang yang hanya garisan bercetak pada halaman tiada medan: cetak dan isi dengan tangan, atau gunakan Tandatangan PDF untuk meletakkan tandatangan.', 'Jawapan dilukis dalam Helvetica: huruf, nombor dan simbol biasa boleh, emoji dan sesetengah huruf beraksen tidak.', 'Nama medan datang daripada borang itu sendiri, jadi sesetengah borang menunjukkan label yang kabur. Semak dengan pratonton halaman selepas menyimpan.', 'PDF yang dilindungi kata laluan perlu dibuka kuncinya dahulu.'],
+    limits: ['Hanya medan borang sebenar boleh diisi. Jika borang hanya garisan bercetak tanpa medan boleh diisi, gunakan Tambah teks ke PDF untuk menaip di mana-mana bahagian halaman.', 'Jawapan dilukis dalam Helvetica: huruf, nombor dan simbol biasa boleh, emoji dan sesetengah huruf beraksen tidak.', 'Nama medan datang daripada borang itu sendiri, jadi sesetengah borang menunjukkan label yang kabur. Semak dengan pratonton halaman selepas menyimpan.', 'PDF yang dilindungi kata laluan perlu dibuka kuncinya dahulu.'],
+  },
+  'pdf/add-text': {
+    name: 'Tambah teks ke PDF',
+    seoTitle: 'Tambah teks ke PDF dalam talian, percuma, tanpa muat naik | Nhako Tools',
+    blurb: 'Klik mana-mana bahagian halaman PDF, taip, dan simpan.',
+    description: 'Taip teks di mana-mana bahagian PDF dalam pelayar anda, sesuai untuk borang rata atau imbasan. Seret kedudukan, pilih saiz dan warna dakwat. Percuma, tiada muat naik.',
+    keywords: ['tambah teks pdf', 'taip atas pdf', 'tulis atas pdf', 'isi pdf rata', 'add text to pdf'],
+    about: 'Lepaskan mana-mana PDF, termasuk borang imbasan atau borang rata tanpa medan interaktif, klik atau ketik mana-mana bahagian halaman, dan taip. Seret kotak teks untuk melaraskan kedudukan, ubah saiz fon dan warna dakwat (hitam, biru atau merah), tukar halaman, dan simpan. Teks dicop kemas ke dalam PDF dalam pelayar anda, jadi tiada apa yang meninggalkan peranti anda.',
+    limits: ['Teks dicop dalam Helvetica: huruf Latin, nombor dan simbol biasa boleh; emoji dan skrip bukan Latin tidak.', 'Ini menambah teks baharu di atas halaman; ia tidak menyunting teks sedia ada dalam PDF.', 'PDF yang dilindungi kata laluan perlu dibuka kuncinya dahulu.'],
   },
   'pdf/sign': {
     name: 'Tandatangan PDF',
